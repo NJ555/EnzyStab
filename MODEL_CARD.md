@@ -1,7 +1,7 @@
 # EnzyStab V1 — Model Card (`MODEL_CARD.md`)
 
 **Last Updated:** 2026-12-01  
-**Status:** Phase 4 Gate E Decision Complete (Custom Stacker: **NO-GO / Dropped**; Primary Predictors Retained Side-by-Side)
+**Status:** Phase 5 Calibration, OOD & Catalytic Audit Complete (Gate F — Primary Predictors + Cluster Conformal Intervals Verified)
 
 ---
 
@@ -21,15 +21,25 @@
 ## 2. Gate E Model-Selection Verdict (PRD §8.4, §8.7)
 
 - Evaluated once on untouched zero-known-overlap `common_test` (`10` clusters, `117` mutations):
-  - **Path A Primary (`ElasticNet` full, MegaScale-unexposed):** cluster-macro MAE `2.1756` (`95% CI [0.9225, 3.9686]`), failing to beat `SPURS` (`2.1394`, $\Delta = +0.0362\text{ kcal/mol}$, `95% CI [-0.1547, +0.2587]`) and showing no credible gain over `ThermoMPNN` (`2.1925`, $\Delta = -0.0169$, `[-0.1332, +0.1194]`).
-  - **Path B (`ESM-2 8M + Biotite`):** cluster-macro MAE `2.4355` (`95/117` muts, $\rho = 0.0244$) improves over Physicochemical Ridge (`-0.3421`, `95% CI [-0.7126, -0.0439]`), but trails 3D inverse-folding predictors `SPURS` and `ThermoMPNN`.
-- **Operational V1 Policy:** Per PRD §8.4 and §8.7, EnzyStab V1 drops the custom stacker consensus and displays normalized **`SPURS`** and **`ThermoMPNN`** predictions side-by-side alongside explicit model disagreement (`|SPURS - ThermoMPNN|`).
+  - **Path A Primary (`ElasticNet` full, MegaScale-unexposed):** cluster-macro MAE `2.1756` (`95% CI [0.9225, 3.9686]`), failing to beat `SPURS` (`2.1394`, $\Delta = +0.0362\text{ kcal/mol}$, `95% CI [-0.1547, +0.2587]`).
+- **Operational V1 Policy:** EnzyStab V1 drops custom consensus stacking and serves normalized **`SPURS`** and **`ThermoMPNN`** side-by-side alongside explicit inter-model disagreement (`|SPURS - ThermoMPNN|`).
 
 ---
 
-## 3. Supervised-Training Exposure & Limitations
+## 3. Uncertainty Calibration & OOD Guarantees (Phase 5 / Experiment E4)
 
-- **SPURS (`best.ckpt`):** Published configuration (`spurs/.hydra/config.yaml`) trains on `MegaScale` (`datamodule._target_: megascale`). In our Phase 1 enzyme dataset (`85` clusters), **`5` clusters overlap MegaScale** and **`80` clusters (`1,918` mutations) have no known supervised MegaScale overlap**.
-- **ThermoMPNN (`thermoMPNN_default.pt`):** Published `config.yaml` trains on `datasets: [megascale]`. Conservatively, we also audit against `ThermoMPNN/dataset_splits/fireprot_splits.pkl` (`train + val`), yielding **`57` strict joint-zero-overlap clusters (`471` mutations)** and **`28` known-overlap clusters**.
-- **Pretraining corpus caveat:** Underlying backbones (`ProteinMPNN`, `ESM-2`) were pretrained on broad PDB/UniRef corpora that cannot be exhaustively audited; `no_known_supervised_overlap` applies strictly to supervised stability-training datasets.
-- **Intended use & safety:** Research triage only. Predictions do **not** predict enzyme catalytic activity, substrate specificity, or expression. **Stability is not activity.**
+- **Calibration Set:** `20` total / **`19` common-eligible** 30%-identity enzyme clusters (`255` mutations, `100%` joint zero supervised-training overlap).
+- **Mandatory `M = 19 < 20` Disclosure (PRD §8.8):** Because eligible calibration clusters `M = 19 < 20`, all prediction intervals are labeled **`exploratory / coarse`**. No universal conditional coverage guarantee is claimed across enzyme families or EC classes.
+- **Measured Performance on Untouched `common_test` (`10` clusters / `117` muts):**
+  - `cluster_single_rep_90` *(marginal per-mutation coverage on a new exchangeable cluster)*: half-width **`±5.3131 kcal/mol`** (`SPURS`) / **`±5.3643 kcal/mol`** (`ThermoMPNN`) -> **`95.73%` (`112/117`) empirical mutation coverage**, `83.24%` cluster-macro coverage, `7/10` clusters fully covered.
+  - `cluster_max_90` *(simultaneous cluster-wise coverage)*: half-width `±15.8758` / `±16.7439 kcal/mol` -> `100%` (`10/10` clusters), wide due to tail calibration outliers (`15.88–22.75 kcal/mol`).
+- **OOD & Disagreement Signals:** `nearest_train_seq_id` ($\rho = -0.4330$ vs SPURS error on `test`) and `esm2_cosine_dist` ($\rho = +0.3750$) track generalization risk better than shared-backbone disagreement alone ($\rho \approx 0$ on `test`). High-uncertainty, missing-coordinate, or high-disagreement (`>= 0.80 kcal/mol`) predictions trigger **`insufficient_evidence`**.
+
+---
+
+## 4. Supervised-Training Exposure & Safety Limitations
+
+- **SPURS (`best.ckpt`):** Trains on `MegaScale`; `5` / `85` benchmark clusters overlap `MegaScale`.
+- **ThermoMPNN (`thermoMPNN_default.pt`):** Trains on `MegaScale`; conservatively audited against `fireprot_splits.pkl` (`train + val`), leaving `57` strict joint-zero-overlap clusters (`471` mutations).
+- **Pretraining corpus caveat:** `ProteinMPNN` and `ESM-2` pretraining corpora cannot be exhaustively audited.
+- **Intended use & safety:** Research triage only. Predictions and E3 catalytic/ligand/interface proximity bands do **not** predict enzyme catalytic activity, substrate specificity, or expression, and absence of annotation never implies absence of function. **Stability is not activity.**

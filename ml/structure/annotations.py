@@ -36,6 +36,7 @@ class FunctionalAnnotation:
     canonical_pos: int
     description: str
     roles: list[str] = field(default_factory=list)
+    evidence_tier: str = "curated_or_experimental"
     mapped_chain_id: str | None = None
     mapped_auth_seq_id: int | None = None
     mapped_ins_code: str = ""
@@ -122,8 +123,23 @@ def _extract_uniprot_functional_features(uniprot_acc: str, cache_dir: Path) -> l
         desc = feat.get("description") or ""
         lig_name = ((feat.get("ligand") or {}).get("name")) or ""
         label = f"{desc} ({lig_name})".strip() if lig_name else desc
+        ev_codes = {str(ev.get("evidenceCode") or "") for ev in (feat.get("evidences") or [])}
+        # ECO:0000250 (sequence similarity), ECO:0000255 (PROSITE-ProRule), ECO:0000256 (SAM automatic)
+        if ev_codes & {"ECO:0000269", "ECO:0000303", "ECO:0000305", "ECO:0000312"}:
+            tier = "curated_or_experimental"
+        elif ev_codes & {"ECO:0000250", "ECO:0000255", "ECO:0000256"}:
+            tier = "homology_or_rule_inferred"
+        else:
+            tier = "curated_or_experimental" if not ev_codes else "combinatorial_or_mixed"
         for pos in range(int(start), int(end) + 1):
-            out.append({"pos": pos, "feature_type": ftype, "description": label or ftype})
+            out.append(
+                {
+                    "pos": pos,
+                    "feature_type": ftype,
+                    "description": label or ftype,
+                    "evidence_tier": tier,
+                }
+            )
     return out
 
 
@@ -199,6 +215,7 @@ def build_catalytic_context(
                     feature_type=uf["feature_type"],
                     canonical_pos=pos_int,
                     description=uf["description"],
+                    evidence_tier=uf.get("evidence_tier", "curated_or_experimental"),
                     mapped_chain_id=mrow.chain_id if mrow else None,
                     mapped_auth_seq_id=mrow.auth_seq_id if mrow else None,
                     mapped_ins_code=mrow.ins_code if mrow else "",
