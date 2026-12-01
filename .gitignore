@@ -1,0 +1,46 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+.venv_*/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+
+# Local artifacts, raw datasets, model checkpoints, and caches
+artifacts/
+data/raw/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.h5
+*.parquet
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
