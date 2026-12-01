@@ -1,0 +1,71 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: enzystab-api
+    environment:
+      ENZYSTAB_ENV: production
+      ENZYSTAB_ARTIFACTS_DIR: /app/artifacts
+      ENZYSTAB_DB_PATH: /app/artifacts/enzystab.sqlite3
+      ENZYSTAB_CACHE_DIR: /app/artifacts/cache
+      ENZYSTAB_REPORTS_DIR: /app/artifacts/reports
+      ENZYSTAB_UPLOADS_DIR: /app/artifacts/uploads
+      ENZYSTAB_DEMO_FIXTURES_DIR: /app/artifacts/demo_fixtures
+      ENZYSTAB_OFFLINE_DEMO: ${ENZYSTAB_OFFLINE_DEMO:-true}
+      ENZYSTAB_THERMOMPNN_PYTHON: ${ENZYSTAB_THERMOMPNN_PYTHON:-/app/artifacts/envs/thermompnn/bin/python}
+      ENZYSTAB_THERMOMPNN_REPO_DIR: /app/artifacts/baselines/ThermoMPNN
+      ENZYSTAB_THERMOMPNN_CHECKPOINT: /app/artifacts/baselines/ThermoMPNN/models/thermoMPNN_default.pt
+      ENZYSTAB_SPURS_PYTHON: ${ENZYSTAB_SPURS_PYTHON:-/app/artifacts/envs/spurs/bin/python}
+      ENZYSTAB_SPURS_REPO_DIR: /app/artifacts/baselines/SPURS
+    volumes:
+      # Shared local artifacts directory holds SQLite WAL DB, caches, demo fixtures, and Linux predictor venvs
+      - ./artifacts:/app/artifacts
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: enzystab-worker
+    command: ["python", "-m", "backend.app.workers.scan_worker", "--poll-interval", "1.0"]
+    environment:
+      ENZYSTAB_ENV: production
+      ENZYSTAB_ARTIFACTS_DIR: /app/artifacts
+      ENZYSTAB_DB_PATH: /app/artifacts/enzystab.sqlite3
+      ENZYSTAB_CACHE_DIR: /app/artifacts/cache
+      ENZYSTAB_REPORTS_DIR: /app/artifacts/reports
+      ENZYSTAB_UPLOADS_DIR: /app/artifacts/uploads
+      ENZYSTAB_DEMO_FIXTURES_DIR: /app/artifacts/demo_fixtures
+      ENZYSTAB_OFFLINE_DEMO: ${ENZYSTAB_OFFLINE_DEMO:-true}
+      ENZYSTAB_THERMOMPNN_PYTHON: ${ENZYSTAB_THERMOMPNN_PYTHON:-/app/artifacts/envs/thermompnn/bin/python}
+      ENZYSTAB_THERMOMPNN_REPO_DIR: /app/artifacts/baselines/ThermoMPNN
+      ENZYSTAB_THERMOMPNN_CHECKPOINT: /app/artifacts/baselines/ThermoMPNN/models/thermoMPNN_default.pt
+      ENZYSTAB_SPURS_PYTHON: ${ENZYSTAB_SPURS_PYTHON:-/app/artifacts/envs/spurs/bin/python}
+      ENZYSTAB_SPURS_REPO_DIR: /app/artifacts/baselines/SPURS
+    volumes:
+      - ./artifacts:/app/artifacts
+    depends_on:
+      api:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        NEXT_PUBLIC_API_ORIGIN: http://api:8000
+    container_name: enzystab-frontend
+    environment:
+      NEXT_PUBLIC_API_ORIGIN: http://api:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy

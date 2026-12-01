@@ -43,3 +43,12 @@
 | **Mol\*** | `molstar/molstar` | `87b02a34e03c` | MIT | Permitted for frontend 3D viewer | https://github.com/molstar/molstar |
 | **FastAPI / Pydantic / SQLAlchemy** | PyPI | Pinned in `requirements-core.txt` | MIT | Permitted | https://fastapi.tiangolo.com/ |
 | **Next.js / React / TypeScript** | npm | Pinned in `frontend/package-lock.json` (Phase 6) | MIT / Apache-2.0 | Permitted | https://nextjs.org/ |
+
+
+---
+
+## Offline Demo Pack & Container Packaging Boundary
+
+- **`artifacts/demo_fixtures/` (`NOTICE.md` & `manifest.json`):** Generated locally via `scripts/build_demo_fixtures.py` using only wwPDB/RCSB (`CC0`), AlphaFold DB (`CC BY 4.0`), UniProtKB (`CC BY 4.0`), M-CSA catalytic site annotations, and MIT computational predictions (`SPURS`, `ThermoMPNN`). Zero FireProtDB 2.0 or ThermoMutDB 2.0 experimental measurements are packaged or committed.
+- **UI & Visualization Bundle (`frontend/public/molstar/`):** Ignored in git; populated deterministically at `npm ci` / `npm install` via `frontend/package.json` `postinstall` from the `molstar@4.10.0` npm package (`MIT`).
+- **Container Base Images (`docker-compose.yml`):** Standard upstream `python:3.13-slim` and `node:20-alpine` images; no proprietary or paid base images or managed services are used.

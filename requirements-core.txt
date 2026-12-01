@@ -1,9 +1,12 @@
-# Core EnzyStab Phase 0/1 Python dependencies (enzystab-core)
+# Core EnzyStab V1 Python dependencies (enzystab-core)
 fastapi==0.115.6
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.12
 pydantic==2.10.4
 pydantic-settings==2.7.1
 SQLAlchemy==2.0.36
 pandas>=2.2,<3.1
+pyarrow>=18.0
 numpy>=1.26,<2.6
 scipy>=1.14
 scikit-learn>=1.5

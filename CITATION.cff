@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+title: "EnzyStab V1: Leakage-Controlled, Context-Aware Enzyme Mutation Stability Workbench"
+message: "If you use EnzyStab V1 or its cluster-disjoint benchmarking pipeline, please cite this project along with upstream predictor and dataset dependencies."
+type: software
+authors:
+  - family-names: "Jayaswal"
+    given-names: "Neeraj"
+    affiliation: "Department of Computer Science and Engineering (B.Tech Major Project)"
+version: "1.0.0"
+date-released: "2026-12-01"
+keywords:
+  - enzyme engineering
+  - protein stability
+  - ddg prediction
+  - conformal prediction
+  - thermompnn
+  - spurs
+  - biotite
+  - bioinformatics
+references:
+  - type: article
+    title: "ThermoMPNN: deep neural network for predicting thermostability changes of protein point mutations"
+    authors:
+      - family-names: "Dieckhaus"
+        given-names: "Henry"
+      - family-names: "Brocidiacono"
+        given-names: "Michael"
+      - family-names: "Randolph"
+        given-names: "Nicholas Z."
+      - family-names: "Kuhlman"
+        given-names: "Brian"
+    year: 2024
+    journal: "Proceedings of the National Academy of Sciences"
+    doi: "10.1073/pnas.2314853121"
+  - type: article
+    title: "SPURS: Sequence-and-Structure Protein Stability Predictor"
+    authors:
+      - family-names: "Luo"
+        given-names: "Yunan"
+    year: 2025
+    url: "https://github.com/luo-group/SPURS"
+  - type: article
+    title: "Biotite: new tools for a versatile Python bioinformatics library"
+    authors:
+      - family-names: "Kunzmann"
+        given-names: "Patrick"
+      - family-names: "Hamacher"
+        given-names: "Kay"
+    year: 2023
+    journal: "BMC Bioinformatics"
+  - type: article
+    title: "FireProtDB 2.0: large-scale database of thermostability data"
+    year: 2025
+    url: "https://loschmidt.chemi.muni.cz/fireprotdb/"
+  - type: article
+    title: "ThermoMutDB: a thermodynamic database for missense mutations"
+    year: 2021
+    journal: "Nucleic Acids Research"

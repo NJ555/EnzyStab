@@ -1,0 +1,105 @@
+{
+  "benchmark_version": "v1.0",
+  "measured_at": "2026-12-01T14:38:40Z",
+  "total_benchmark_seconds": 81.39,
+  "reference_environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.1",
+    "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+    "cpu_logical_cores": 8,
+    "device": "cpu_only",
+    "reference_hardware_note": "Windows 11, Intel Core i5-1155G7 @ 2.50 GHz, 15.65 GB RAM, CPU-only",
+    "api_process_peak_rss_mb": 1112.02
+  },
+  "measurements": {
+    "api_health": {
+      "n": 15,
+      "min_ms": 4.61,
+      "p50_ms": 5.05,
+      "p95_ms": 17.19,
+      "max_ms": 44.61,
+      "mean_ms": 7.63
+    },
+    "cached_protein_resolve_p00720_164aa": {
+      "n": 5,
+      "min_ms": 184.7,
+      "p50_ms": 192.62,
+      "p95_ms": 276.14,
+      "max_ms": 296.01,
+      "mean_ms": 211.98
+    },
+    "single_mutation_cold_both_models_p00720_t157i": {
+      "elapsed_ms": 36980.91,
+      "models": [
+        "SPURS",
+        "ThermoMPNN"
+      ],
+      "cache_state": "cold_prediction_cache_warm_structure_cache"
+    },
+    "single_mutation_warm_cache_p00720_t157i": {
+      "n": 5,
+      "min_ms": 443.14,
+      "p50_ms": 583.73,
+      "p95_ms": 596.9,
+      "max_ms": 598.17,
+      "mean_ms": 532.15
+    },
+    "site_saturation_19muts_live_both_models_p00720": {
+      "enqueue_http_202_ms": 173.07,
+      "worker_execute_ms": 36753.2,
+      "models": [
+        "SPURS",
+        "ThermoMPNN"
+      ],
+      "variants": 19
+    },
+    "offline_demo_pack_ec1_to_ec4": {
+      "P9WGE7": {
+        "total_variants": 3762,
+        "load_ms": 211.63,
+        "pareto_results_200_ms": 247.92
+      },
+      "Q7KIF2": {
+        "total_variants": 3933,
+        "load_ms": 214.56,
+        "pareto_results_200_ms": 205.43
+      },
+      "P00720": {
+        "total_variants": 3078,
+        "load_ms": 149.76,
+        "pareto_results_200_ms": 143.12
+      },
+      "P00918": {
+        "total_variants": 4940,
+        "load_ms": 243.96,
+        "pareto_results_200_ms": 208.5
+      }
+    },
+    "exports_full_scans_3078_to_4940_muts": {
+      "csv": {
+        "n": 4,
+        "min_ms": 111.66,
+        "p50_ms": 189.23,
+        "p95_ms": 216.77,
+        "max_ms": 218.31,
+        "mean_ms": 177.1
+      },
+      "json": {
+        "n": 4,
+        "min_ms": 159.48,
+        "p50_ms": 195.6,
+        "p95_ms": 227.48,
+        "max_ms": 232.2,
+        "mean_ms": 195.72
+      },
+      "html": {
+        "n": 4,
+        "min_ms": 76.53,
+        "p50_ms": 113.56,
+        "p95_ms": 122.61,
+        "max_ms": 124.01,
+        "mean_ms": 106.91
+      }
+    }
+  }
+}
