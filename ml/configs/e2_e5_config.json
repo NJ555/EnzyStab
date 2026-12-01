@@ -1,0 +1,52 @@
+{
+  "experiment_id": "E2_E5",
+  "dataset_release": "enzystab_phase1_v1",
+  "e1_predictions_parquet": "artifacts/processed/e1_predictions.parquet",
+  "cv_selection_json": "docs/experiments/E2_train_cv_selection.json",
+  "seed": 42,
+  "gbdt_seeds": [42, 43, 44],
+  "bootstrap_resamples": 10000,
+  "primary_endpoint": "cluster_macro_mae",
+  "calibration_split_status": "untouched_reserved_for_phase5",
+  "frozen_candidates": {
+    "path_a_primary": {
+      "regime": "megascale_unexposed",
+      "name": "enet_a0.2_l10.8_uniform",
+      "family": "elastic_net",
+      "params": {"alpha": 0.2, "l1_ratio": 0.8},
+      "weight_mode": "uniform",
+      "feature_mode": "full"
+    },
+    "e5_base_only_stacker": {
+      "regime": "megascale_unexposed",
+      "name": "huber_a50_e1.75_uniform",
+      "family": "huber",
+      "params": {"alpha": 50.0, "epsilon": 1.75},
+      "weight_mode": "uniform",
+      "feature_mode": "base_only"
+    },
+    "strict_zero_overlap_full": {
+      "regime": "strict_zero_overlap",
+      "name": "gbdt_d1_l210_leaf10_uniform",
+      "family": "gbdt_shallow",
+      "params": {
+        "max_depth": 1,
+        "max_iter": 60,
+        "max_bins": 64,
+        "learning_rate": 0.05,
+        "l2_regularization": 10.0,
+        "min_samples_leaf": 10
+      },
+      "weight_mode": "uniform",
+      "feature_mode": "full"
+    },
+    "strict_zero_overlap_base": {
+      "regime": "strict_zero_overlap",
+      "name": "ridge_a50_cluster_balanced",
+      "family": "ridge",
+      "params": {"alpha": 50.0},
+      "weight_mode": "cluster_balanced",
+      "feature_mode": "base_only"
+    }
+  }
+}

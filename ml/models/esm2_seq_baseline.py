@@ -126,3 +126,103 @@ def fit_and_predict_esm2_seq_baseline(
     if m_ev.any():
         preds[m_ev] = model.predict(scaler.transform(X_ev[m_ev]))
     return preds
+
+
+def _build_path_b_tabular_features(df: pd.DataFrame, npz_map: dict[str, str]) -> tuple[np.ndarray, np.ndarray]:
+    """Combine frozen ESM-2 8M features (680-d) with Biotite structural + physicochemical descriptors."""
+    from ml.models.physicochemical_baseline import extract_physicochemical_features
+
+    X_esm, valid = _build_feature_matrix(df, npz_map)
+    phys = extract_physicochemical_features(df).drop(columns=["wt_aa", "mut_aa"])
+    sse_map = {"coil": [1, 0, 0, 0], "helix": [0, 1, 0, 0], "sheet": [0, 0, 1, 0]}
+    sse_ohe = np.array(
+        [sse_map.get(str(s).lower(), [0, 0, 0, 1]) for s in phys["secondary_structure"]],
+        dtype=np.float32,
+    )
+    num_df = phys.drop(columns=["secondary_structure"]).to_numpy(dtype=np.float32)
+    X_comb = np.hstack([X_esm, num_df, sse_ohe])
+    return X_comb, valid
+
+
+def fit_and_predict_path_b_esm2_struct(
+    train_df: pd.DataFrame,
+    eval_df: pd.DataFrame,
+    spurs_python: Path,
+    embedding_cache_dir: Path,
+    seed: int = 42,
+    alphas: tuple[float, ...] = (500.0, 2000.0, 5000.0, 15000.0, 50000.0),
+) -> tuple[np.ndarray, dict[str, Any]]:
+    """Path B (PRD §8.4): Frozen ESM-2 8M + Biotite structural descriptors head tuned inside `train`."""
+    from sklearn.impute import SimpleImputer
+    from sklearn.model_selection import GroupKFold
+    from sklearn.pipeline import Pipeline
+
+    from ml.evaluation.metrics import cluster_macro_mae
+    from ml.models.stacker import assert_train_only, compute_sample_weights
+
+    assert_train_only(train_df, context="Path B (ESM-2 + Biotite)")
+    combined = pd.concat([train_df, eval_df], ignore_index=True)
+    npz_map = ensure_esm2_embeddings(combined, spurs_python, embedding_cache_dir)
+
+    X_tr, m_tr = _build_path_b_tabular_features(train_df, npz_map)
+    tr_sub = train_df.loc[m_tr].reset_index(drop=True)
+    X_tr_valid = X_tr[m_tr]
+    y_tr = tr_sub["ddg_enzystab_kcal_mol"].to_numpy(dtype=float)
+    groups = tr_sub["cluster_id"].to_numpy()
+
+    gkf = GroupKFold(n_splits=min(5, int(tr_sub["cluster_id"].nunique())))
+    best_score = float("inf")
+    best_cfg: dict[str, Any] = {"alpha": 500.0, "weight_mode": "uniform"}
+    cv_rows: list[dict[str, Any]] = []
+
+    for weight_mode in ("cluster_balanced", "uniform"):
+        sw_all = compute_sample_weights(tr_sub, weight_mode)
+        for alpha in alphas:
+            oof = np.zeros(len(tr_sub), dtype=float)
+            for tr_i, va_i in gkf.split(X_tr_valid, groups=groups):
+                pipe = Pipeline(
+                    [
+                        ("imp", SimpleImputer(strategy="median")),
+                        ("sc", StandardScaler()),
+                        ("model", Ridge(alpha=alpha, random_state=seed)),
+                    ]
+                )
+                pipe.fit(X_tr_valid[tr_i], y_tr[tr_i], model__sample_weight=sw_all[tr_i])
+                oof[va_i] = pipe.predict(X_tr_valid[va_i])
+            tmp = tr_sub[["cluster_id", "ddg_enzystab_kcal_mol"]].copy()
+            tmp["pred"] = oof
+            cmae, _ = cluster_macro_mae(tmp, "pred")
+            cv_rows.append(
+                {
+                    "alpha": float(alpha),
+                    "weight_mode": weight_mode,
+                    "cv_cluster_macro_mae": round(cmae, 4),
+                }
+            )
+            if cmae < best_score:
+                best_score = cmae
+                best_cfg = {"alpha": float(alpha), "weight_mode": weight_mode}
+
+    sw_full = compute_sample_weights(tr_sub, best_cfg["weight_mode"])
+    final_pipe = Pipeline(
+        [
+            ("imp", SimpleImputer(strategy="median")),
+            ("sc", StandardScaler()),
+            ("model", Ridge(alpha=best_cfg["alpha"], random_state=seed)),
+        ]
+    )
+    final_pipe.fit(X_tr_valid, y_tr, model__sample_weight=sw_full)
+
+    X_ev, m_ev = _build_path_b_tabular_features(eval_df, npz_map)
+    preds = np.full(len(eval_df), np.nan, dtype=float)
+    if m_ev.any():
+        preds[m_ev] = final_pipe.predict(X_ev[m_ev])
+
+    meta = {
+        "best_cv_config": best_cfg,
+        "best_cv_cluster_macro_mae": round(best_score, 4),
+        "train_rows_eligible": int(len(tr_sub)),
+        "train_clusters_eligible": int(tr_sub["cluster_id"].nunique()),
+        "cv_grid": cv_rows,
+    }
+    return preds, meta

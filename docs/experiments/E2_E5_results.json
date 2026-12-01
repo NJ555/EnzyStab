@@ -1,0 +1,2856 @@
+{
+  "experiment_id": "E2_E5",
+  "elapsed_seconds": 14.049,
+  "calibration_split_status": "untouched_reserved_for_phase5",
+  "trained_models": {
+    "path_a_primary": {
+      "output_col": "pred_path_a_primary",
+      "regime": "megascale_unexposed",
+      "train_clusters": 43,
+      "train_mutations": 1461,
+      "candidate": {
+        "regime": "megascale_unexposed",
+        "name": "enet_a0.2_l10.8_uniform",
+        "family": "elastic_net",
+        "params": {
+          "alpha": 0.2,
+          "l1_ratio": 0.8
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full"
+      },
+      "weights_summary": {
+        "intercept": 1.29754,
+        "non_zero_standardized_weights": {
+          "num__pred_spurs": 0.45372,
+          "num__pred_mean": 0.40821,
+          "num__rsasa_chain": -0.08709,
+          "num__pred_thermompnn": 0.0693
+        }
+      }
+    },
+    "e5_base_only_stacker": {
+      "output_col": "pred_stacker_base_only",
+      "regime": "megascale_unexposed",
+      "train_clusters": 43,
+      "train_mutations": 1461,
+      "candidate": {
+        "regime": "megascale_unexposed",
+        "name": "huber_a50_e1.75_uniform",
+        "family": "huber",
+        "params": {
+          "alpha": 50.0,
+          "epsilon": 1.75
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "base_only"
+      },
+      "weights_summary": {
+        "intercept": 1.21528,
+        "non_zero_standardized_weights": {
+          "num__pred_spurs": 0.38259,
+          "num__pred_mean": 0.37506,
+          "num__pred_thermompnn": 0.34215,
+          "num__pred_signed_diff": 0.13439,
+          "num__pred_disagreement": 0.01036
+        }
+      }
+    },
+    "strict_zero_overlap_full": {
+      "output_col": "pred_stacker_strict_full",
+      "regime": "strict_zero_overlap",
+      "train_clusters": 22,
+      "train_mutations": 67,
+      "candidate": {
+        "regime": "strict_zero_overlap",
+        "name": "gbdt_d1_l210_leaf10_uniform",
+        "family": "gbdt_shallow",
+        "params": {
+          "max_depth": 1,
+          "max_iter": 60,
+          "max_bins": 64,
+          "learning_rate": 0.05,
+          "l2_regularization": 10.0,
+          "min_samples_leaf": 10
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full"
+      },
+      "weights_summary": {
+        "family": "HistGradientBoostingRegressor",
+        "note": "tree-based estimator (no linear weights)"
+      }
+    },
+    "strict_zero_overlap_base": {
+      "output_col": "pred_stacker_strict_base",
+      "regime": "strict_zero_overlap",
+      "train_clusters": 22,
+      "train_mutations": 67,
+      "candidate": {
+        "regime": "strict_zero_overlap",
+        "name": "ridge_a50_cluster_balanced",
+        "family": "ridge",
+        "params": {
+          "alpha": 50.0
+        },
+        "weight_mode": "cluster_balanced",
+        "feature_mode": "base_only"
+      },
+      "weights_summary": {
+        "intercept": 0.83304,
+        "non_zero_standardized_weights": {
+          "num__pred_disagreement": 0.25275,
+          "num__pred_signed_diff": 0.19741,
+          "num__pred_spurs": 0.19562,
+          "num__pred_mean": 0.16414,
+          "num__pred_thermompnn": 0.10717
+        }
+      }
+    }
+  },
+  "path_b_esm2_struct_cv": {
+    "best_cv_config": {
+      "alpha": 5000.0,
+      "weight_mode": "uniform"
+    },
+    "best_cv_cluster_macro_mae": 1.5822,
+    "train_rows_eligible": 1685,
+    "train_clusters_eligible": 47,
+    "cv_grid": [
+      {
+        "alpha": 500.0,
+        "weight_mode": "cluster_balanced",
+        "cv_cluster_macro_mae": 2.2915
+      },
+      {
+        "alpha": 2000.0,
+        "weight_mode": "cluster_balanced",
+        "cv_cluster_macro_mae": 2.0484
+      },
+      {
+        "alpha": 5000.0,
+        "weight_mode": "cluster_balanced",
+        "cv_cluster_macro_mae": 1.9449
+      },
+      {
+        "alpha": 15000.0,
+        "weight_mode": "cluster_balanced",
+        "cv_cluster_macro_mae": 1.8197
+      },
+      {
+        "alpha": 50000.0,
+        "weight_mode": "cluster_balanced",
+        "cv_cluster_macro_mae": 1.7025
+      },
+      {
+        "alpha": 500.0,
+        "weight_mode": "uniform",
+        "cv_cluster_macro_mae": 1.8732
+      },
+      {
+        "alpha": 2000.0,
+        "weight_mode": "uniform",
+        "cv_cluster_macro_mae": 1.6407
+      },
+      {
+        "alpha": 5000.0,
+        "weight_mode": "uniform",
+        "cv_cluster_macro_mae": 1.5822
+      },
+      {
+        "alpha": 15000.0,
+        "weight_mode": "uniform",
+        "cv_cluster_macro_mae": 1.6103
+      },
+      {
+        "alpha": 50000.0,
+        "weight_mode": "uniform",
+        "cv_cluster_macro_mae": 1.6362
+      }
+    ]
+  },
+  "common_test_summary": {
+    "n_clusters": 10,
+    "n_mutations": 117,
+    "metrics": {
+      "pred_esm2_8m_seq": {
+        "total_rows": 117,
+        "evaluated_rows": 95,
+        "coverage": 0.812,
+        "n_clusters": 9,
+        "n_proteins": 9,
+        "cluster_macro_mae": 2.615,
+        "cluster_macro_mae_ci95": [
+          1.1224,
+          4.7409
+        ],
+        "cluster_mae_median": 1.2767,
+        "cluster_mae_iqr": [
+          0.9515,
+          3.3876
+        ],
+        "row_mae": 1.6993,
+        "rmse": 2.5551,
+        "pearson_r": -0.0911,
+        "spearman_rho": 0.0887,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.1235,
+            "mcc": 0.0816,
+            "macro_f1": 0.3529,
+            "balanced_accuracy": 0.3591,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.4167,
+                "recall": 0.3704,
+                "f1": 0.3922,
+                "support": 27
+              },
+              "Destabilizing": {
+                "precision": 0.6308,
+                "recall": 0.7069,
+                "f1": 0.6667,
+                "support": 58
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.1072,
+            "mcc": 0.1331,
+            "macro_f1": 0.3647,
+            "balanced_accuracy": 0.381,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 9
+              },
+              "Neutral": {
+                "precision": 0.4694,
+                "recall": 0.5897,
+                "f1": 0.5227,
+                "support": 39
+              },
+              "Destabilizing": {
+                "precision": 0.5909,
+                "recall": 0.5532,
+                "f1": 0.5714,
+                "support": 47
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 10,
+          "base_rate": 0.1053,
+          "precision_at_5": 0.0,
+          "enrichment_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "precision_at_20": 0.1,
+          "enrichment_at_20": 0.95
+        }
+      },
+      "pred_phys_ridge": {
+        "total_rows": 117,
+        "evaluated_rows": 117,
+        "coverage": 1.0,
+        "n_clusters": 10,
+        "n_proteins": 10,
+        "cluster_macro_mae": 2.6215,
+        "cluster_macro_mae_ci95": [
+          1.2813,
+          4.4975
+        ],
+        "cluster_mae_median": 1.4955,
+        "cluster_mae_iqr": [
+          1.2303,
+          3.1297
+        ],
+        "row_mae": 1.6684,
+        "rmse": 2.4294,
+        "pearson_r": 0.0169,
+        "spearman_rho": 0.1503,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.1096,
+            "mcc": 0.1668,
+            "macro_f1": 0.3812,
+            "balanced_accuracy": 0.3924,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 13
+              },
+              "Neutral": {
+                "precision": 0.5,
+                "recall": 0.3438,
+                "f1": 0.4074,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.6593,
+                "recall": 0.8333,
+                "f1": 0.7362,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.0683,
+            "mcc": 0.1387,
+            "macro_f1": 0.372,
+            "balanced_accuracy": 0.3869,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.5217,
+                "recall": 0.5106,
+                "f1": 0.5161,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.5571,
+                "recall": 0.65,
+                "f1": 0.6,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 13,
+          "base_rate": 0.1111,
+          "precision_at_5": 0.0,
+          "enrichment_at_5": 0.0,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 0.9,
+          "precision_at_20": 0.05,
+          "enrichment_at_20": 0.45
+        }
+      },
+      "pred_phys_gbdt": {
+        "total_rows": 117,
+        "evaluated_rows": 117,
+        "coverage": 1.0,
+        "n_clusters": 10,
+        "n_proteins": 10,
+        "cluster_macro_mae": 2.6195,
+        "cluster_macro_mae_ci95": [
+          1.3877,
+          4.3382
+        ],
+        "cluster_mae_median": 1.5914,
+        "cluster_mae_iqr": [
+          1.0966,
+          3.3299
+        ],
+        "row_mae": 1.7199,
+        "rmse": 2.4922,
+        "pearson_r": -0.0555,
+        "spearman_rho": 0.0252,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.092,
+            "mcc": -0.0391,
+            "macro_f1": 0.2977,
+            "balanced_accuracy": 0.3171,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 13
+              },
+              "Neutral": {
+                "precision": 0.2727,
+                "recall": 0.1875,
+                "f1": 0.2222,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.5978,
+                "recall": 0.7639,
+                "f1": 0.6707,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.0674,
+            "mcc": 0.0706,
+            "macro_f1": 0.3475,
+            "balanced_accuracy": 0.3631,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.4792,
+                "recall": 0.4894,
+                "f1": 0.4842,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.5217,
+                "recall": 0.6,
+                "f1": 0.5581,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 13,
+          "base_rate": 0.1111,
+          "precision_at_5": 0.0,
+          "enrichment_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "precision_at_20": 0.0,
+          "enrichment_at_20": 0.0
+        }
+      },
+      "pred_path_b_esm2_struct": {
+        "total_rows": 117,
+        "evaluated_rows": 95,
+        "coverage": 0.812,
+        "n_clusters": 9,
+        "n_proteins": 9,
+        "cluster_macro_mae": 2.4355,
+        "cluster_macro_mae_ci95": [
+          0.9673,
+          4.621
+        ],
+        "cluster_mae_median": 1.2638,
+        "cluster_mae_iqr": [
+          0.762,
+          3.044
+        ],
+        "row_mae": 1.6575,
+        "rmse": 2.4607,
+        "pearson_r": -0.1312,
+        "spearman_rho": 0.0244,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.0923,
+            "mcc": 0.0332,
+            "macro_f1": 0.3266,
+            "balanced_accuracy": 0.3499,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.375,
+                "recall": 0.2222,
+                "f1": 0.2791,
+                "support": 27
+              },
+              "Destabilizing": {
+                "precision": 0.6076,
+                "recall": 0.8276,
+                "f1": 0.7007,
+                "support": 58
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.0785,
+            "mcc": 0.1218,
+            "macro_f1": 0.3639,
+            "balanced_accuracy": 0.3823,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 9
+              },
+              "Neutral": {
+                "precision": 0.5278,
+                "recall": 0.4872,
+                "f1": 0.5067,
+                "support": 39
+              },
+              "Destabilizing": {
+                "precision": 0.5254,
+                "recall": 0.6596,
+                "f1": 0.5849,
+                "support": 47
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 10,
+          "base_rate": 0.1053,
+          "precision_at_5": 0.0,
+          "enrichment_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "precision_at_20": 0.05,
+          "enrichment_at_20": 0.475
+        }
+      },
+      "pred_thermompnn": {
+        "total_rows": 117,
+        "evaluated_rows": 117,
+        "coverage": 1.0,
+        "n_clusters": 10,
+        "n_proteins": 10,
+        "cluster_macro_mae": 2.1925,
+        "cluster_macro_mae_ci95": [
+          0.9569,
+          3.9154
+        ],
+        "cluster_mae_median": 1.0939,
+        "cluster_mae_iqr": [
+          0.807,
+          2.8982
+        ],
+        "row_mae": 1.3915,
+        "rmse": 2.1046,
+        "pearson_r": 0.3947,
+        "spearman_rho": 0.4602,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.5739,
+            "mcc": 0.3198,
+            "macro_f1": 0.5624,
+            "balanced_accuracy": 0.5518,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.8333,
+                "recall": 0.3846,
+                "f1": 0.5263,
+                "support": 13
+              },
+              "Neutral": {
+                "precision": 0.3729,
+                "recall": 0.6875,
+                "f1": 0.4835,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.8077,
+                "recall": 0.5833,
+                "f1": 0.6774,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.6559,
+            "mcc": 0.1291,
+            "macro_f1": 0.4438,
+            "balanced_accuracy": 0.43,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.2,
+                "f1": 0.3333,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.4304,
+                "recall": 0.7234,
+                "f1": 0.5397,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.6111,
+                "recall": 0.3667,
+                "f1": 0.4583,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 13,
+          "base_rate": 0.1111,
+          "precision_at_5": 0.8,
+          "enrichment_at_5": 7.2,
+          "precision_at_10": 0.6,
+          "enrichment_at_10": 5.4,
+          "precision_at_20": 0.35,
+          "enrichment_at_20": 3.15
+        }
+      },
+      "pred_spurs": {
+        "total_rows": 117,
+        "evaluated_rows": 117,
+        "coverage": 1.0,
+        "n_clusters": 10,
+        "n_proteins": 10,
+        "cluster_macro_mae": 2.1394,
+        "cluster_macro_mae_ci95": [
+          0.8788,
+          3.85
+        ],
+        "cluster_mae_median": 0.8867,
+        "cluster_mae_iqr": [
+          0.7357,
+          2.9435
+        ],
+        "row_mae": 1.3662,
+        "rmse": 2.1064,
+        "pearson_r": 0.4055,
+        "spearman_rho": 0.4118,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.6642,
+            "mcc": 0.3361,
+            "macro_f1": 0.6025,
+            "balanced_accuracy": 0.5973,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.7778,
+                "recall": 0.5385,
+                "f1": 0.6364,
+                "support": 13
+              },
+              "Neutral": {
+                "precision": 0.3962,
+                "recall": 0.6562,
+                "f1": 0.4941,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.7818,
+                "recall": 0.5972,
+                "f1": 0.6772,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.7468,
+            "mcc": 0.3027,
+            "macro_f1": 0.5936,
+            "balanced_accuracy": 0.571,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6667,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.4875,
+                "recall": 0.8298,
+                "f1": 0.6142,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.7188,
+                "recall": 0.3833,
+                "f1": 0.5,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 13,
+          "base_rate": 0.1111,
+          "precision_at_5": 1.0,
+          "enrichment_at_5": 9.0,
+          "precision_at_10": 0.7,
+          "enrichment_at_10": 6.3,
+          "precision_at_20": 0.4,
+          "enrichment_at_20": 3.6
+        }
+      },
+      "pred_stacker_base_only": {
+        "total_rows": 117,
+        "evaluated_rows": 117,
+        "coverage": 1.0,
+        "n_clusters": 10,
+        "n_proteins": 10,
+        "cluster_macro_mae": 2.1778,
+        "cluster_macro_mae_ci95": [
+          0.9196,
+          3.9375
+        ],
+        "cluster_mae_median": 1.1789,
+        "cluster_mae_iqr": [
+          0.7667,
+          2.8751
+        ],
+        "row_mae": 1.3244,
+        "rmse": 2.0584,
+        "pearson_r": 0.4087,
+        "spearman_rho": 0.4272,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.6578,
+            "mcc": 0.331,
+            "macro_f1": 0.5971,
+            "balanced_accuracy": 0.574,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.8571,
+                "recall": 0.4615,
+                "f1": 0.6,
+                "support": 13
+              },
+              "Neutral": {
+                "precision": 0.3958,
+                "recall": 0.5938,
+                "f1": 0.475,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.7742,
+                "recall": 0.6667,
+                "f1": 0.7164,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.7397,
+            "mcc": 0.2048,
+            "macro_f1": 0.5745,
+            "balanced_accuracy": 0.5381,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6667,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.4571,
+                "recall": 0.6809,
+                "f1": 0.547,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.619,
+                "recall": 0.4333,
+                "f1": 0.5098,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 13,
+          "base_rate": 0.1111,
+          "precision_at_5": 1.0,
+          "enrichment_at_5": 9.0,
+          "precision_at_10": 0.7,
+          "enrichment_at_10": 6.3,
+          "precision_at_20": 0.4,
+          "enrichment_at_20": 3.6
+        }
+      },
+      "pred_path_a_primary": {
+        "total_rows": 117,
+        "evaluated_rows": 117,
+        "coverage": 1.0,
+        "n_clusters": 10,
+        "n_proteins": 10,
+        "cluster_macro_mae": 2.1756,
+        "cluster_macro_mae_ci95": [
+          0.9225,
+          3.9686
+        ],
+        "cluster_mae_median": 1.1452,
+        "cluster_mae_iqr": [
+          0.8263,
+          2.7652
+        ],
+        "row_mae": 1.3357,
+        "rmse": 2.0476,
+        "pearson_r": 0.3926,
+        "spearman_rho": 0.4349,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.64,
+            "mcc": 0.2709,
+            "macro_f1": 0.5653,
+            "balanced_accuracy": 0.524,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.3846,
+                "f1": 0.5556,
+                "support": 13
+              },
+              "Neutral": {
+                "precision": 0.3784,
+                "recall": 0.4375,
+                "f1": 0.4058,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.72,
+                "recall": 0.75,
+                "f1": 0.7347,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.7114,
+            "mcc": 0.2149,
+            "macro_f1": 0.4898,
+            "balanced_accuracy": 0.4658,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.2,
+                "f1": 0.3333,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.4706,
+                "recall": 0.6809,
+                "f1": 0.5565,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.6596,
+                "recall": 0.5167,
+                "f1": 0.5794,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 13,
+          "base_rate": 0.1111,
+          "precision_at_5": 1.0,
+          "enrichment_at_5": 9.0,
+          "precision_at_10": 0.7,
+          "enrichment_at_10": 6.3,
+          "precision_at_20": 0.4,
+          "enrichment_at_20": 3.6
+        }
+      },
+      "pred_stacker_strict_full": {
+        "total_rows": 117,
+        "evaluated_rows": 117,
+        "coverage": 1.0,
+        "n_clusters": 10,
+        "n_proteins": 10,
+        "cluster_macro_mae": 2.2007,
+        "cluster_macro_mae_ci95": [
+          0.9406,
+          4.0274
+        ],
+        "cluster_mae_median": 1.0851,
+        "cluster_mae_iqr": [
+          0.7875,
+          2.6233
+        ],
+        "row_mae": 1.7723,
+        "rmse": 2.4342,
+        "pearson_r": -0.1504,
+        "spearman_rho": -0.0763,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.1565,
+            "mcc": -0.1572,
+            "macro_f1": 0.2513,
+            "balanced_accuracy": 0.2894,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 13
+              },
+              "Neutral": {
+                "precision": 0.125,
+                "recall": 0.0625,
+                "f1": 0.0833,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.5743,
+                "recall": 0.8056,
+                "f1": 0.6705,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.1127,
+            "mcc": -0.095,
+            "macro_f1": 0.2769,
+            "balanced_accuracy": 0.3002,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.3333,
+                "recall": 0.234,
+                "f1": 0.275,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.4762,
+                "recall": 0.6667,
+                "f1": 0.5556,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 13,
+          "base_rate": 0.1111,
+          "precision_at_5": 0.0,
+          "enrichment_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "precision_at_20": 0.05,
+          "enrichment_at_20": 0.45
+        }
+      },
+      "pred_stacker_strict_base": {
+        "total_rows": 117,
+        "evaluated_rows": 117,
+        "coverage": 1.0,
+        "n_clusters": 10,
+        "n_proteins": 10,
+        "cluster_macro_mae": 2.1004,
+        "cluster_macro_mae_ci95": [
+          0.8776,
+          3.8293
+        ],
+        "cluster_mae_median": 0.9301,
+        "cluster_mae_iqr": [
+          0.7417,
+          2.7366
+        ],
+        "row_mae": 1.4326,
+        "rmse": 2.1366,
+        "pearson_r": 0.351,
+        "spearman_rho": 0.4178,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.5857,
+            "mcc": 0.2037,
+            "macro_f1": 0.4558,
+            "balanced_accuracy": 0.446,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.1538,
+                "f1": 0.2667,
+                "support": 13
+              },
+              "Neutral": {
+                "precision": 0.3333,
+                "recall": 0.5312,
+                "f1": 0.4096,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.7344,
+                "recall": 0.6528,
+                "f1": 0.6912,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.665,
+            "mcc": 0.2929,
+            "macro_f1": 0.3872,
+            "balanced_accuracy": 0.4312,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.4773,
+                "recall": 0.8936,
+                "f1": 0.6222,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.8276,
+                "recall": 0.4,
+                "f1": 0.5393,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 13,
+          "base_rate": 0.1111,
+          "precision_at_5": 0.8,
+          "enrichment_at_5": 7.2,
+          "precision_at_10": 0.6,
+          "enrichment_at_10": 5.4,
+          "precision_at_20": 0.35,
+          "enrichment_at_20": 3.15
+        }
+      }
+    }
+  },
+  "full_test_summary": {
+    "n_clusters": 12,
+    "n_mutations": 126,
+    "metrics": {
+      "pred_esm2_8m_seq": {
+        "total_rows": 126,
+        "evaluated_rows": 103,
+        "coverage": 0.8175,
+        "n_clusters": 10,
+        "n_proteins": 10,
+        "cluster_macro_mae": 2.9094,
+        "cluster_macro_mae_ci95": [
+          1.3662,
+          4.8553
+        ],
+        "cluster_mae_median": 1.2893,
+        "cluster_mae_iqr": [
+          1.0091,
+          3.797
+        ],
+        "row_mae": 1.9911,
+        "rmse": 3.2184,
+        "pearson_r": -0.136,
+        "spearman_rho": -0.0118,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.1082,
+            "mcc": 0.0222,
+            "macro_f1": 0.3291,
+            "balanced_accuracy": 0.3344,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.3448,
+                "recall": 0.3571,
+                "f1": 0.3509,
+                "support": 28
+              },
+              "Destabilizing": {
+                "precision": 0.6269,
+                "recall": 0.6462,
+                "f1": 0.6364,
+                "support": 65
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.0939,
+            "mcc": 0.0675,
+            "macro_f1": 0.3365,
+            "balanced_accuracy": 0.3522,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 9
+              },
+              "Neutral": {
+                "precision": 0.4182,
+                "recall": 0.575,
+                "f1": 0.4842,
+                "support": 40
+              },
+              "Destabilizing": {
+                "precision": 0.5778,
+                "recall": 0.4815,
+                "f1": 0.5253,
+                "support": 54
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 10,
+          "base_rate": 0.0971,
+          "precision_at_5": 0.0,
+          "enrichment_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "precision_at_20": 0.05,
+          "enrichment_at_20": 0.515
+        }
+      },
+      "pred_phys_ridge": {
+        "total_rows": 126,
+        "evaluated_rows": 126,
+        "coverage": 1.0,
+        "n_clusters": 12,
+        "n_proteins": 12,
+        "cluster_macro_mae": 2.7673,
+        "cluster_macro_mae_ci95": [
+          1.5132,
+          4.4153
+        ],
+        "cluster_mae_median": 1.6984,
+        "cluster_mae_iqr": [
+          1.2576,
+          3.3914
+        ],
+        "row_mae": 1.8968,
+        "rmse": 2.9802,
+        "pearson_r": -0.037,
+        "spearman_rho": 0.0848,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.1056,
+            "mcc": 0.1216,
+            "macro_f1": 0.3687,
+            "balanced_accuracy": 0.3769,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 14
+              },
+              "Neutral": {
+                "precision": 0.4583,
+                "recall": 0.3333,
+                "f1": 0.386,
+                "support": 33
+              },
+              "Destabilizing": {
+                "precision": 0.6562,
+                "recall": 0.7975,
+                "f1": 0.72,
+                "support": 79
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.0702,
+            "mcc": 0.1245,
+            "macro_f1": 0.3667,
+            "balanced_accuracy": 0.3826,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 11
+              },
+              "Neutral": {
+                "precision": 0.4808,
+                "recall": 0.5208,
+                "f1": 0.5,
+                "support": 48
+              },
+              "Destabilizing": {
+                "precision": 0.5753,
+                "recall": 0.6269,
+                "f1": 0.6,
+                "support": 67
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 14,
+          "base_rate": 0.1111,
+          "precision_at_5": 0.0,
+          "enrichment_at_5": 0.0,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 0.9,
+          "precision_at_20": 0.05,
+          "enrichment_at_20": 0.45
+        }
+      },
+      "pred_phys_gbdt": {
+        "total_rows": 126,
+        "evaluated_rows": 126,
+        "coverage": 1.0,
+        "n_clusters": 12,
+        "n_proteins": 12,
+        "cluster_macro_mae": 2.7232,
+        "cluster_macro_mae_ci95": [
+          1.5851,
+          4.2197
+        ],
+        "cluster_mae_median": 1.7196,
+        "cluster_mae_iqr": [
+          1.2135,
+          3.4433
+        ],
+        "row_mae": 1.9201,
+        "rmse": 2.9724,
+        "pearson_r": -0.0426,
+        "spearman_rho": 0.0038,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.0939,
+            "mcc": -0.0358,
+            "macro_f1": 0.2999,
+            "balanced_accuracy": 0.318,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 14
+              },
+              "Neutral": {
+                "precision": 0.2727,
+                "recall": 0.1818,
+                "f1": 0.2182,
+                "support": 33
+              },
+              "Destabilizing": {
+                "precision": 0.61,
+                "recall": 0.7722,
+                "f1": 0.6816,
+                "support": 79
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.0706,
+            "mcc": 0.0365,
+            "macro_f1": 0.3341,
+            "balanced_accuracy": 0.3488,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 11
+              },
+              "Neutral": {
+                "precision": 0.434,
+                "recall": 0.4792,
+                "f1": 0.4554,
+                "support": 48
+              },
+              "Destabilizing": {
+                "precision": 0.5278,
+                "recall": 0.5672,
+                "f1": 0.5468,
+                "support": 67
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 14,
+          "base_rate": 0.1111,
+          "precision_at_5": 0.0,
+          "enrichment_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "precision_at_20": 0.0,
+          "enrichment_at_20": 0.0
+        }
+      },
+      "pred_path_b_esm2_struct": {
+        "total_rows": 126,
+        "evaluated_rows": 103,
+        "coverage": 0.8175,
+        "n_clusters": 10,
+        "n_proteins": 10,
+        "cluster_macro_mae": 2.6738,
+        "cluster_macro_mae_ci95": [
+          1.1889,
+          4.6313
+        ],
+        "cluster_mae_median": 1.4152,
+        "cluster_mae_iqr": [
+          0.787,
+          3.256
+        ],
+        "row_mae": 1.8992,
+        "rmse": 3.0619,
+        "pearson_r": -0.1184,
+        "spearman_rho": -0.0252,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.0832,
+            "mcc": -0.0043,
+            "macro_f1": 0.3178,
+            "balanced_accuracy": 0.3381,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.3158,
+                "recall": 0.2143,
+                "f1": 0.2553,
+                "support": 28
+              },
+              "Destabilizing": {
+                "precision": 0.619,
+                "recall": 0.8,
+                "f1": 0.698,
+                "support": 65
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.0708,
+            "mcc": 0.083,
+            "macro_f1": 0.3521,
+            "balanced_accuracy": 0.3682,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 9
+              },
+              "Neutral": {
+                "precision": 0.475,
+                "recall": 0.475,
+                "f1": 0.475,
+                "support": 40
+              },
+              "Destabilizing": {
+                "precision": 0.5397,
+                "recall": 0.6296,
+                "f1": 0.5812,
+                "support": 54
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 10,
+          "base_rate": 0.0971,
+          "precision_at_5": 0.0,
+          "enrichment_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "precision_at_20": 0.0,
+          "enrichment_at_20": 0.0
+        }
+      },
+      "pred_thermompnn": {
+        "total_rows": 126,
+        "evaluated_rows": 117,
+        "coverage": 0.9286,
+        "n_clusters": 10,
+        "n_proteins": 10,
+        "cluster_macro_mae": 2.1925,
+        "cluster_macro_mae_ci95": [
+          0.9569,
+          3.9154
+        ],
+        "cluster_mae_median": 1.0939,
+        "cluster_mae_iqr": [
+          0.807,
+          2.8982
+        ],
+        "row_mae": 1.3915,
+        "rmse": 2.1046,
+        "pearson_r": 0.3947,
+        "spearman_rho": 0.4602,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.5739,
+            "mcc": 0.3198,
+            "macro_f1": 0.5624,
+            "balanced_accuracy": 0.5518,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.8333,
+                "recall": 0.3846,
+                "f1": 0.5263,
+                "support": 13
+              },
+              "Neutral": {
+                "precision": 0.3729,
+                "recall": 0.6875,
+                "f1": 0.4835,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.8077,
+                "recall": 0.5833,
+                "f1": 0.6774,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.6559,
+            "mcc": 0.1291,
+            "macro_f1": 0.4438,
+            "balanced_accuracy": 0.43,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.2,
+                "f1": 0.3333,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.4304,
+                "recall": 0.7234,
+                "f1": 0.5397,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.6111,
+                "recall": 0.3667,
+                "f1": 0.4583,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 13,
+          "base_rate": 0.1111,
+          "precision_at_5": 0.8,
+          "enrichment_at_5": 7.2,
+          "precision_at_10": 0.6,
+          "enrichment_at_10": 5.4,
+          "precision_at_20": 0.35,
+          "enrichment_at_20": 3.15
+        }
+      },
+      "pred_spurs": {
+        "total_rows": 126,
+        "evaluated_rows": 117,
+        "coverage": 0.9286,
+        "n_clusters": 10,
+        "n_proteins": 10,
+        "cluster_macro_mae": 2.1394,
+        "cluster_macro_mae_ci95": [
+          0.8788,
+          3.85
+        ],
+        "cluster_mae_median": 0.8867,
+        "cluster_mae_iqr": [
+          0.7357,
+          2.9435
+        ],
+        "row_mae": 1.3662,
+        "rmse": 2.1064,
+        "pearson_r": 0.4055,
+        "spearman_rho": 0.4118,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.6642,
+            "mcc": 0.3361,
+            "macro_f1": 0.6025,
+            "balanced_accuracy": 0.5973,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.7778,
+                "recall": 0.5385,
+                "f1": 0.6364,
+                "support": 13
+              },
+              "Neutral": {
+                "precision": 0.3962,
+                "recall": 0.6562,
+                "f1": 0.4941,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.7818,
+                "recall": 0.5972,
+                "f1": 0.6772,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.7468,
+            "mcc": 0.3027,
+            "macro_f1": 0.5936,
+            "balanced_accuracy": 0.571,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6667,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.4875,
+                "recall": 0.8298,
+                "f1": 0.6142,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.7188,
+                "recall": 0.3833,
+                "f1": 0.5,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 13,
+          "base_rate": 0.1111,
+          "precision_at_5": 1.0,
+          "enrichment_at_5": 9.0,
+          "precision_at_10": 0.7,
+          "enrichment_at_10": 6.3,
+          "precision_at_20": 0.4,
+          "enrichment_at_20": 3.6
+        }
+      },
+      "pred_stacker_base_only": {
+        "total_rows": 126,
+        "evaluated_rows": 117,
+        "coverage": 0.9286,
+        "n_clusters": 10,
+        "n_proteins": 10,
+        "cluster_macro_mae": 2.1778,
+        "cluster_macro_mae_ci95": [
+          0.9196,
+          3.9375
+        ],
+        "cluster_mae_median": 1.1789,
+        "cluster_mae_iqr": [
+          0.7667,
+          2.8751
+        ],
+        "row_mae": 1.3244,
+        "rmse": 2.0584,
+        "pearson_r": 0.4087,
+        "spearman_rho": 0.4272,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.6578,
+            "mcc": 0.331,
+            "macro_f1": 0.5971,
+            "balanced_accuracy": 0.574,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.8571,
+                "recall": 0.4615,
+                "f1": 0.6,
+                "support": 13
+              },
+              "Neutral": {
+                "precision": 0.3958,
+                "recall": 0.5938,
+                "f1": 0.475,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.7742,
+                "recall": 0.6667,
+                "f1": 0.7164,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.7397,
+            "mcc": 0.2048,
+            "macro_f1": 0.5745,
+            "balanced_accuracy": 0.5381,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6667,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.4571,
+                "recall": 0.6809,
+                "f1": 0.547,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.619,
+                "recall": 0.4333,
+                "f1": 0.5098,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 13,
+          "base_rate": 0.1111,
+          "precision_at_5": 1.0,
+          "enrichment_at_5": 9.0,
+          "precision_at_10": 0.7,
+          "enrichment_at_10": 6.3,
+          "precision_at_20": 0.4,
+          "enrichment_at_20": 3.6
+        }
+      },
+      "pred_path_a_primary": {
+        "total_rows": 126,
+        "evaluated_rows": 117,
+        "coverage": 0.9286,
+        "n_clusters": 10,
+        "n_proteins": 10,
+        "cluster_macro_mae": 2.1756,
+        "cluster_macro_mae_ci95": [
+          0.9225,
+          3.9686
+        ],
+        "cluster_mae_median": 1.1452,
+        "cluster_mae_iqr": [
+          0.8263,
+          2.7652
+        ],
+        "row_mae": 1.3357,
+        "rmse": 2.0476,
+        "pearson_r": 0.3926,
+        "spearman_rho": 0.4349,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.64,
+            "mcc": 0.2709,
+            "macro_f1": 0.5653,
+            "balanced_accuracy": 0.524,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.3846,
+                "f1": 0.5556,
+                "support": 13
+              },
+              "Neutral": {
+                "precision": 0.3784,
+                "recall": 0.4375,
+                "f1": 0.4058,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.72,
+                "recall": 0.75,
+                "f1": 0.7347,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.7114,
+            "mcc": 0.2149,
+            "macro_f1": 0.4898,
+            "balanced_accuracy": 0.4658,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.2,
+                "f1": 0.3333,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.4706,
+                "recall": 0.6809,
+                "f1": 0.5565,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.6596,
+                "recall": 0.5167,
+                "f1": 0.5794,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 13,
+          "base_rate": 0.1111,
+          "precision_at_5": 1.0,
+          "enrichment_at_5": 9.0,
+          "precision_at_10": 0.7,
+          "enrichment_at_10": 6.3,
+          "precision_at_20": 0.4,
+          "enrichment_at_20": 3.6
+        }
+      },
+      "pred_stacker_strict_full": {
+        "total_rows": 126,
+        "evaluated_rows": 117,
+        "coverage": 0.9286,
+        "n_clusters": 10,
+        "n_proteins": 10,
+        "cluster_macro_mae": 2.2007,
+        "cluster_macro_mae_ci95": [
+          0.9406,
+          4.0274
+        ],
+        "cluster_mae_median": 1.0851,
+        "cluster_mae_iqr": [
+          0.7875,
+          2.6233
+        ],
+        "row_mae": 1.7723,
+        "rmse": 2.4342,
+        "pearson_r": -0.1504,
+        "spearman_rho": -0.0763,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.1565,
+            "mcc": -0.1572,
+            "macro_f1": 0.2513,
+            "balanced_accuracy": 0.2894,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 13
+              },
+              "Neutral": {
+                "precision": 0.125,
+                "recall": 0.0625,
+                "f1": 0.0833,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.5743,
+                "recall": 0.8056,
+                "f1": 0.6705,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.1127,
+            "mcc": -0.095,
+            "macro_f1": 0.2769,
+            "balanced_accuracy": 0.3002,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.3333,
+                "recall": 0.234,
+                "f1": 0.275,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.4762,
+                "recall": 0.6667,
+                "f1": 0.5556,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 13,
+          "base_rate": 0.1111,
+          "precision_at_5": 0.0,
+          "enrichment_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "precision_at_20": 0.05,
+          "enrichment_at_20": 0.45
+        }
+      },
+      "pred_stacker_strict_base": {
+        "total_rows": 126,
+        "evaluated_rows": 117,
+        "coverage": 0.9286,
+        "n_clusters": 10,
+        "n_proteins": 10,
+        "cluster_macro_mae": 2.1004,
+        "cluster_macro_mae_ci95": [
+          0.8776,
+          3.8293
+        ],
+        "cluster_mae_median": 0.9301,
+        "cluster_mae_iqr": [
+          0.7417,
+          2.7366
+        ],
+        "row_mae": 1.4326,
+        "rmse": 2.1366,
+        "pearson_r": 0.351,
+        "spearman_rho": 0.4178,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.5857,
+            "mcc": 0.2037,
+            "macro_f1": 0.4558,
+            "balanced_accuracy": 0.446,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.1538,
+                "f1": 0.2667,
+                "support": 13
+              },
+              "Neutral": {
+                "precision": 0.3333,
+                "recall": 0.5312,
+                "f1": 0.4096,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.7344,
+                "recall": 0.6528,
+                "f1": 0.6912,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.665,
+            "mcc": 0.2929,
+            "macro_f1": 0.3872,
+            "balanced_accuracy": 0.4312,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 10
+              },
+              "Neutral": {
+                "precision": 0.4773,
+                "recall": 0.8936,
+                "f1": 0.6222,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.8276,
+                "recall": 0.4,
+                "f1": 0.5393,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 13,
+          "base_rate": 0.1111,
+          "precision_at_5": 0.8,
+          "enrichment_at_5": 7.2,
+          "precision_at_10": 0.6,
+          "enrichment_at_10": 5.4,
+          "precision_at_20": 0.35,
+          "enrichment_at_20": 3.15
+        }
+      }
+    }
+  },
+  "common_test_excluding_p03958_outlier": {
+    "n_clusters": 9,
+    "n_mutations": 116,
+    "metrics": {
+      "pred_thermompnn": {
+        "total_rows": 116,
+        "evaluated_rows": 116,
+        "coverage": 1.0,
+        "n_clusters": 9,
+        "n_proteins": 9,
+        "cluster_macro_mae": 1.4451,
+        "cluster_macro_mae_ci95": [
+          0.7958,
+          2.2093
+        ],
+        "cluster_mae_median": 1.0716,
+        "cluster_mae_iqr": [
+          0.7779,
+          1.6287
+        ],
+        "row_mae": 1.3266,
+        "rmse": 1.9447,
+        "pearson_r": 0.4163,
+        "spearman_rho": 0.4651,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.6026,
+            "mcc": 0.3227,
+            "macro_f1": 0.574,
+            "balanced_accuracy": 0.5625,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.8333,
+                "recall": 0.4167,
+                "f1": 0.5556,
+                "support": 12
+              },
+              "Neutral": {
+                "precision": 0.3793,
+                "recall": 0.6875,
+                "f1": 0.4889,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.8077,
+                "recall": 0.5833,
+                "f1": 0.6774,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.7094,
+            "mcc": 0.1304,
+            "macro_f1": 0.4553,
+            "balanced_accuracy": 0.4374,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.2222,
+                "f1": 0.3636,
+                "support": 9
+              },
+              "Neutral": {
+                "precision": 0.4359,
+                "recall": 0.7234,
+                "f1": 0.544,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.6111,
+                "recall": 0.3667,
+                "f1": 0.4583,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 12,
+          "base_rate": 0.1034,
+          "precision_at_5": 0.8,
+          "enrichment_at_5": 7.7333,
+          "precision_at_10": 0.6,
+          "enrichment_at_10": 5.8,
+          "precision_at_20": 0.35,
+          "enrichment_at_20": 3.3833
+        }
+      },
+      "pred_spurs": {
+        "total_rows": 116,
+        "evaluated_rows": 116,
+        "coverage": 1.0,
+        "n_clusters": 9,
+        "n_proteins": 9,
+        "cluster_macro_mae": 1.3888,
+        "cluster_macro_mae_ci95": [
+          0.7167,
+          2.2479
+        ],
+        "cluster_mae_median": 0.8783,
+        "cluster_mae_iqr": [
+          0.7271,
+          1.216
+        ],
+        "row_mae": 1.3013,
+        "rmse": 1.9475,
+        "pearson_r": 0.4309,
+        "spearman_rho": 0.4149,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.6997,
+            "mcc": 0.3398,
+            "macro_f1": 0.6146,
+            "balanced_accuracy": 0.6123,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.7778,
+                "recall": 0.5833,
+                "f1": 0.6667,
+                "support": 12
+              },
+              "Neutral": {
+                "precision": 0.4038,
+                "recall": 0.6562,
+                "f1": 0.5,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.7818,
+                "recall": 0.5972,
+                "f1": 0.6772,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.8091,
+            "mcc": 0.3066,
+            "macro_f1": 0.6111,
+            "balanced_accuracy": 0.5896,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.5556,
+                "f1": 0.7143,
+                "support": 9
+              },
+              "Neutral": {
+                "precision": 0.4937,
+                "recall": 0.8298,
+                "f1": 0.619,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.7188,
+                "recall": 0.3833,
+                "f1": 0.5,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 12,
+          "base_rate": 0.1034,
+          "precision_at_5": 1.0,
+          "enrichment_at_5": 9.6667,
+          "precision_at_10": 0.7,
+          "enrichment_at_10": 6.7667,
+          "precision_at_20": 0.4,
+          "enrichment_at_20": 3.8667
+        }
+      },
+      "pred_stacker_base_only": {
+        "total_rows": 116,
+        "evaluated_rows": 116,
+        "coverage": 1.0,
+        "n_clusters": 9,
+        "n_proteins": 9,
+        "cluster_macro_mae": 1.4119,
+        "cluster_macro_mae_ci95": [
+          0.7396,
+          2.1947
+        ],
+        "cluster_mae_median": 1.1655,
+        "cluster_mae_iqr": [
+          0.7169,
+          1.3915
+        ],
+        "row_mae": 1.2576,
+        "rmse": 1.8879,
+        "pearson_r": 0.4332,
+        "spearman_rho": 0.4315,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.6931,
+            "mcc": 0.3343,
+            "macro_f1": 0.6097,
+            "balanced_accuracy": 0.5868,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.8571,
+                "recall": 0.5,
+                "f1": 0.6316,
+                "support": 12
+              },
+              "Neutral": {
+                "precision": 0.4043,
+                "recall": 0.5938,
+                "f1": 0.481,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.7742,
+                "recall": 0.6667,
+                "f1": 0.7164,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.8016,
+            "mcc": 0.2075,
+            "macro_f1": 0.5919,
+            "balanced_accuracy": 0.5566,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.5556,
+                "f1": 0.7143,
+                "support": 9
+              },
+              "Neutral": {
+                "precision": 0.4638,
+                "recall": 0.6809,
+                "f1": 0.5517,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.619,
+                "recall": 0.4333,
+                "f1": 0.5098,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 12,
+          "base_rate": 0.1034,
+          "precision_at_5": 1.0,
+          "enrichment_at_5": 9.6667,
+          "precision_at_10": 0.7,
+          "enrichment_at_10": 6.7667,
+          "precision_at_20": 0.4,
+          "enrichment_at_20": 3.8667
+        }
+      },
+      "pred_path_a_primary": {
+        "total_rows": 116,
+        "evaluated_rows": 116,
+        "coverage": 1.0,
+        "n_clusters": 9,
+        "n_proteins": 9,
+        "cluster_macro_mae": 1.3846,
+        "cluster_macro_mae_ci95": [
+          0.7536,
+          2.103
+        ],
+        "cluster_mae_median": 1.1336,
+        "cluster_mae_iqr": [
+          0.8004,
+          1.4953
+        ],
+        "row_mae": 1.267,
+        "rmse": 1.8665,
+        "pearson_r": 0.4166,
+        "spearman_rho": 0.4406,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.6751,
+            "mcc": 0.2772,
+            "macro_f1": 0.5779,
+            "balanced_accuracy": 0.5347,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.4167,
+                "f1": 0.5882,
+                "support": 12
+              },
+              "Neutral": {
+                "precision": 0.3784,
+                "recall": 0.4375,
+                "f1": 0.4058,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.7297,
+                "recall": 0.75,
+                "f1": 0.7397,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.7715,
+            "mcc": 0.2172,
+            "macro_f1": 0.5015,
+            "balanced_accuracy": 0.4732,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.2222,
+                "f1": 0.3636,
+                "support": 9
+              },
+              "Neutral": {
+                "precision": 0.4776,
+                "recall": 0.6809,
+                "f1": 0.5614,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.6596,
+                "recall": 0.5167,
+                "f1": 0.5794,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 12,
+          "base_rate": 0.1034,
+          "precision_at_5": 1.0,
+          "enrichment_at_5": 9.6667,
+          "precision_at_10": 0.7,
+          "enrichment_at_10": 6.7667,
+          "precision_at_20": 0.4,
+          "enrichment_at_20": 3.8667
+        }
+      },
+      "pred_stacker_strict_full": {
+        "total_rows": 116,
+        "evaluated_rows": 116,
+        "coverage": 1.0,
+        "n_clusters": 9,
+        "n_proteins": 9,
+        "cluster_macro_mae": 1.3846,
+        "cluster_macro_mae_ci95": [
+          0.7895,
+          2.0838
+        ],
+        "cluster_mae_median": 0.9221,
+        "cluster_mae_iqr": [
+          0.75,
+          1.5747
+        ],
+        "row_mae": 1.7053,
+        "rmse": 2.2783,
+        "pearson_r": -0.1937,
+        "spearman_rho": -0.0886,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.1494,
+            "mcc": -0.1577,
+            "macro_f1": 0.2526,
+            "balanced_accuracy": 0.2894,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 12
+              },
+              "Neutral": {
+                "precision": 0.125,
+                "recall": 0.0625,
+                "f1": 0.0833,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.58,
+                "recall": 0.8056,
+                "f1": 0.6744,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.1062,
+            "mcc": -0.0985,
+            "macro_f1": 0.278,
+            "balanced_accuracy": 0.3002,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 9
+              },
+              "Neutral": {
+                "precision": 0.3438,
+                "recall": 0.234,
+                "f1": 0.2785,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.4762,
+                "recall": 0.6667,
+                "f1": 0.5556,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 12,
+          "base_rate": 0.1034,
+          "precision_at_5": 0.0,
+          "enrichment_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "precision_at_20": 0.05,
+          "enrichment_at_20": 0.4833
+        }
+      },
+      "pred_stacker_strict_base": {
+        "total_rows": 116,
+        "evaluated_rows": 116,
+        "coverage": 1.0,
+        "n_clusters": 9,
+        "n_proteins": 9,
+        "cluster_macro_mae": 1.3355,
+        "cluster_macro_mae_ci95": [
+          0.7237,
+          2.0995
+        ],
+        "cluster_mae_median": 0.8818,
+        "cluster_mae_iqr": [
+          0.7079,
+          1.2382
+        ],
+        "row_mae": 1.3675,
+        "rmse": 1.9769,
+        "pearson_r": 0.3601,
+        "spearman_rho": 0.4159,
+        "classification": {
+          "threshold_0.5": {
+            "pr_auc_stabilizing": 0.6091,
+            "mcc": 0.204,
+            "macro_f1": 0.4638,
+            "balanced_accuracy": 0.4502,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 1.0,
+                "recall": 0.1667,
+                "f1": 0.2857,
+                "support": 12
+              },
+              "Neutral": {
+                "precision": 0.34,
+                "recall": 0.5312,
+                "f1": 0.4146,
+                "support": 32
+              },
+              "Destabilizing": {
+                "precision": 0.7344,
+                "recall": 0.6528,
+                "f1": 0.6912,
+                "support": 72
+              }
+            }
+          },
+          "threshold_1.0": {
+            "pr_auc_stabilizing": 0.7121,
+            "mcc": 0.2957,
+            "macro_f1": 0.3887,
+            "balanced_accuracy": 0.4312,
+            "per_class": {
+              "Stabilizing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 9
+              },
+              "Neutral": {
+                "precision": 0.4828,
+                "recall": 0.8936,
+                "f1": 0.6269,
+                "support": 47
+              },
+              "Destabilizing": {
+                "precision": 0.8276,
+                "recall": 0.4,
+                "f1": 0.5393,
+                "support": 60
+              }
+            }
+          }
+        },
+        "exploratory_ranking": {
+          "exploratory_warning": "Gate 3 positive-class count may be <50; interpret Precision@K as descriptive/exploratory.",
+          "stabilizing_positives_count": 12,
+          "base_rate": 0.1034,
+          "precision_at_5": 0.8,
+          "enrichment_at_5": 7.7333,
+          "precision_at_10": 0.6,
+          "enrichment_at_10": 5.8,
+          "precision_at_20": 0.35,
+          "enrichment_at_20": 3.3833
+        }
+      }
+    }
+  },
+  "paired_cluster_bootstrap": {
+    "path_a_primary_vs_spurs": {
+      "model_a": "pred_path_a_primary",
+      "model_b": "pred_spurs",
+      "n_clusters": 10,
+      "n_mutations": 117,
+      "cluster_macro_mae_a": 2.1756,
+      "cluster_macro_mae_a_ci95": [
+        0.9225,
+        3.9686
+      ],
+      "cluster_macro_mae_b": 2.1394,
+      "cluster_macro_mae_b_ci95": [
+        0.8788,
+        3.85
+      ],
+      "diff_a_minus_b": 0.0362,
+      "diff_ci95": [
+        -0.1547,
+        0.2587
+      ],
+      "n_bootstrap": 10000,
+      "seed": 42
+    },
+    "path_a_primary_vs_thermompnn": {
+      "model_a": "pred_path_a_primary",
+      "model_b": "pred_thermompnn",
+      "n_clusters": 10,
+      "n_mutations": 117,
+      "cluster_macro_mae_a": 2.1756,
+      "cluster_macro_mae_a_ci95": [
+        0.9225,
+        3.9686
+      ],
+      "cluster_macro_mae_b": 2.1925,
+      "cluster_macro_mae_b_ci95": [
+        0.9569,
+        3.9154
+      ],
+      "diff_a_minus_b": -0.0169,
+      "diff_ci95": [
+        -0.1332,
+        0.1194
+      ],
+      "n_bootstrap": 10000,
+      "seed": 42
+    },
+    "path_a_primary_vs_base_only_stacker": {
+      "model_a": "pred_path_a_primary",
+      "model_b": "pred_stacker_base_only",
+      "n_clusters": 10,
+      "n_mutations": 117,
+      "cluster_macro_mae_a": 2.1756,
+      "cluster_macro_mae_a_ci95": [
+        0.9225,
+        3.9686
+      ],
+      "cluster_macro_mae_b": 2.1778,
+      "cluster_macro_mae_b_ci95": [
+        0.9196,
+        3.9375
+      ],
+      "diff_a_minus_b": -0.0022,
+      "diff_ci95": [
+        -0.0797,
+        0.0747
+      ],
+      "n_bootstrap": 10000,
+      "seed": 42
+    },
+    "base_only_stacker_vs_spurs": {
+      "model_a": "pred_stacker_base_only",
+      "model_b": "pred_spurs",
+      "n_clusters": 10,
+      "n_mutations": 117,
+      "cluster_macro_mae_a": 2.1778,
+      "cluster_macro_mae_a_ci95": [
+        0.9196,
+        3.9375
+      ],
+      "cluster_macro_mae_b": 2.1394,
+      "cluster_macro_mae_b_ci95": [
+        0.8788,
+        3.85
+      ],
+      "diff_a_minus_b": 0.0384,
+      "diff_ci95": [
+        -0.1048,
+        0.2149
+      ],
+      "n_bootstrap": 10000,
+      "seed": 42
+    },
+    "base_only_stacker_vs_thermompnn": {
+      "model_a": "pred_stacker_base_only",
+      "model_b": "pred_thermompnn",
+      "n_clusters": 10,
+      "n_mutations": 117,
+      "cluster_macro_mae_a": 2.1778,
+      "cluster_macro_mae_a_ci95": [
+        0.9196,
+        3.9375
+      ],
+      "cluster_macro_mae_b": 2.1925,
+      "cluster_macro_mae_b_ci95": [
+        0.9569,
+        3.9154
+      ],
+      "diff_a_minus_b": -0.0147,
+      "diff_ci95": [
+        -0.1288,
+        0.1078
+      ],
+      "n_bootstrap": 10000,
+      "seed": 42
+    },
+    "strict_full_vs_spurs": {
+      "model_a": "pred_stacker_strict_full",
+      "model_b": "pred_spurs",
+      "n_clusters": 10,
+      "n_mutations": 117,
+      "cluster_macro_mae_a": 2.2007,
+      "cluster_macro_mae_a_ci95": [
+        0.9406,
+        4.0274
+      ],
+      "cluster_macro_mae_b": 2.1394,
+      "cluster_macro_mae_b_ci95": [
+        0.8788,
+        3.85
+      ],
+      "diff_a_minus_b": 0.0613,
+      "diff_ci95": [
+        -0.1756,
+        0.3162
+      ],
+      "n_bootstrap": 10000,
+      "seed": 42
+    },
+    "strict_base_vs_spurs": {
+      "model_a": "pred_stacker_strict_base",
+      "model_b": "pred_spurs",
+      "n_clusters": 10,
+      "n_mutations": 117,
+      "cluster_macro_mae_a": 2.1004,
+      "cluster_macro_mae_a_ci95": [
+        0.8776,
+        3.8293
+      ],
+      "cluster_macro_mae_b": 2.1394,
+      "cluster_macro_mae_b_ci95": [
+        0.8788,
+        3.85
+      ],
+      "diff_a_minus_b": -0.039,
+      "diff_ci95": [
+        -0.1545,
+        0.0658
+      ],
+      "n_bootstrap": 10000,
+      "seed": 42
+    },
+    "path_b_esm2_struct_vs_esm2_seq": {
+      "model_a": "pred_path_b_esm2_struct",
+      "model_b": "pred_esm2_8m_seq",
+      "n_clusters": 9,
+      "n_mutations": 95,
+      "cluster_macro_mae_a": 2.4355,
+      "cluster_macro_mae_a_ci95": [
+        0.9673,
+        4.621
+      ],
+      "cluster_macro_mae_b": 2.615,
+      "cluster_macro_mae_b_ci95": [
+        1.1224,
+        4.7409
+      ],
+      "diff_a_minus_b": -0.1795,
+      "diff_ci95": [
+        -0.511,
+        0.1638
+      ],
+      "n_bootstrap": 10000,
+      "seed": 42
+    },
+    "path_b_esm2_struct_vs_phys_ridge": {
+      "model_a": "pred_path_b_esm2_struct",
+      "model_b": "pred_phys_ridge",
+      "n_clusters": 9,
+      "n_mutations": 95,
+      "cluster_macro_mae_a": 2.4355,
+      "cluster_macro_mae_a_ci95": [
+        0.9673,
+        4.621
+      ],
+      "cluster_macro_mae_b": 2.7776,
+      "cluster_macro_mae_b_ci95": [
+        1.2969,
+        4.859
+      ],
+      "diff_a_minus_b": -0.3421,
+      "diff_ci95": [
+        -0.7126,
+        -0.0439
+      ],
+      "n_bootstrap": 10000,
+      "seed": 42
+    }
+  },
+  "per_cluster_common_test": [
+    {
+      "cluster_id": "40544c6fee0f15b6fe78d6ab7e5e27d8080224fe28dc0d6ca6f2e9a790dd24d4",
+      "n_mutations": 3,
+      "uniprot_kbs": [
+        "P0A6F5"
+      ],
+      "structure_sources": [
+        "experimental_pdb"
+      ],
+      "ec_top_classes": [
+        "['EC 5']"
+      ],
+      "mean_abs_ddg": 0.8,
+      "pred_spurs": 0.7106,
+      "pred_thermompnn": 0.4806,
+      "pred_path_a_primary": 0.4462,
+      "pred_stacker_base_only": 0.5305,
+      "pred_stacker_strict_full": 0.9221,
+      "pred_stacker_strict_base": 0.7079
+    },
+    {
+      "cluster_id": "431fc32e05c18762846532fd91405d98c6ca057ccead628ce0b91f37689238dc",
+      "n_mutations": 1,
+      "uniprot_kbs": [
+        "P00811"
+      ],
+      "structure_sources": [
+        "experimental_pdb"
+      ],
+      "ec_top_classes": [
+        "['EC 3']"
+      ],
+      "mean_abs_ddg": 0.85,
+      "pred_spurs": 0.2602,
+      "pred_thermompnn": 0.2999,
+      "pred_path_a_primary": 0.1297,
+      "pred_stacker_base_only": 0.032,
+      "pred_stacker_strict_full": 0.3558,
+      "pred_stacker_strict_base": 0.3101
+    },
+    {
+      "cluster_id": "80d7199c8d1550a5ba8387043481c1acf0f070df410b47c2bc1375584b59bdf1",
+      "n_mutations": 22,
+      "uniprot_kbs": [
+        "P38398"
+      ],
+      "structure_sources": [
+        "alphafold_db"
+      ],
+      "ec_top_classes": [
+        "['EC 2']"
+      ],
+      "mean_abs_ddg": 1.6759,
+      "pred_spurs": 1.216,
+      "pred_thermompnn": 1.1163,
+      "pred_path_a_primary": 1.1567,
+      "pred_stacker_base_only": 1.1922,
+      "pred_stacker_strict_full": 1.2481,
+      "pred_stacker_strict_base": 1.2382
+    },
+    {
+      "cluster_id": "a00bb1f028ba82555bdad2e3d6c96b2fd930db7588f192d076522258e4ea5269",
+      "n_mutations": 63,
+      "uniprot_kbs": [
+        "P05798"
+      ],
+      "structure_sources": [
+        "experimental_pdb"
+      ],
+      "ec_top_classes": [
+        "['EC 4']"
+      ],
+      "mean_abs_ddg": 1.3559,
+      "pred_spurs": 0.7615,
+      "pred_thermompnn": 0.8943,
+      "pred_path_a_primary": 0.8004,
+      "pred_stacker_base_only": 0.7169,
+      "pred_stacker_strict_full": 1.5747,
+      "pred_stacker_strict_base": 0.9784
+    },
+    {
+      "cluster_id": "ae372e92c280c531aebbd4b272360911a6ff99bfe3624e03195cd7b5de120c92",
+      "n_mutations": 1,
+      "uniprot_kbs": [
+        "P03958"
+      ],
+      "structure_sources": [
+        "experimental_pdb"
+      ],
+      "ec_top_classes": [
+        "['EC 3']"
+      ],
+      "mean_abs_ddg": 8.64,
+      "pred_spurs": 8.8951,
+      "pred_thermompnn": 8.9187,
+      "pred_path_a_primary": 9.2951,
+      "pred_stacker_base_only": 9.0711,
+      "pred_stacker_strict_full": 9.5459,
+      "pred_stacker_strict_base": 8.9848
+    },
+    {
+      "cluster_id": "c06a368e2f691da0f477c9d488c0837fa51bdf7e62359d77ef754aac14c2a606",
+      "n_mutations": 4,
+      "uniprot_kbs": [
+        "P21873"
+      ],
+      "structure_sources": [
+        "experimental_pdb"
+      ],
+      "ec_top_classes": [
+        "['EC 1']"
+      ],
+      "mean_abs_ddg": 1.2,
+      "pred_spurs": 0.8952,
+      "pred_thermompnn": 0.7779,
+      "pred_path_a_primary": 1.1336,
+      "pred_stacker_base_only": 1.1655,
+      "pred_stacker_strict_full": 0.75,
+      "pred_stacker_strict_base": 0.5834
+    },
+    {
+      "cluster_id": "ce1f3d587de57cc79eaf0f33d9e569d3e2480104200ef21b5879f3a7329d1a0c",
+      "n_mutations": 17,
+      "uniprot_kbs": [
+        "P00509"
+      ],
+      "structure_sources": [
+        "experimental_pdb"
+      ],
+      "ec_top_classes": [
+        "['EC 2']"
+      ],
+      "mean_abs_ddg": 3.4912,
+      "pred_spurs": 3.5193,
+      "pred_thermompnn": 3.3214,
+      "pred_path_a_primary": 3.2069,
+      "pred_stacker_base_only": 3.3696,
+      "pred_stacker_strict_full": 3.2903,
+      "pred_stacker_strict_base": 3.236
+    },
+    {
+      "cluster_id": "d2fc45ff347238e2b6877304988c9d05b3616bd04bc7b8631ed7f991d0eeb175",
+      "n_mutations": 1,
+      "uniprot_kbs": [
+        "P9WKK7"
+      ],
+      "structure_sources": [
+        "experimental_pdb"
+      ],
+      "ec_top_classes": [
+        "['EC 4']"
+      ],
+      "mean_abs_ddg": 0.41,
+      "pred_spurs": 0.7271,
+      "pred_thermompnn": 1.6287,
+      "pred_path_a_primary": 1.4953,
+      "pred_stacker_base_only": 1.3915,
+      "pred_stacker_strict_full": 0.4478,
+      "pred_stacker_strict_base": 0.8431
+    },
+    {
+      "cluster_id": "d7f79ce8bdb352a10c3a567c988cde9e8bbed03aa7aece246fb5595a8a5a11c5",
+      "n_mutations": 2,
+      "uniprot_kbs": [
+        "P27302"
+      ],
+      "structure_sources": [
+        "experimental_pdb"
+      ],
+      "ec_top_classes": [
+        "['EC 2']"
+      ],
+      "mean_abs_ddg": 3.4605,
+      "pred_spurs": 3.531,
+      "pred_thermompnn": 3.4156,
+      "pred_path_a_primary": 3.1885,
+      "pred_stacker_base_only": 3.3929,
+      "pred_stacker_strict_full": 2.9728,
+      "pred_stacker_strict_base": 3.2405
+    },
+    {
+      "cluster_id": "e6a24c903c1ef211037c64a6835a8a484f48b17be1cae50d6998913f21acf7d4",
+      "n_mutations": 3,
+      "uniprot_kbs": [
+        "P00918"
+      ],
+      "structure_sources": [
+        "alphafold_db"
+      ],
+      "ec_top_classes": [
+        "['EC 4']"
+      ],
+      "mean_abs_ddg": 1.2456,
+      "pred_spurs": 0.8783,
+      "pred_thermompnn": 1.0716,
+      "pred_path_a_primary": 0.9039,
+      "pred_stacker_base_only": 0.9162,
+      "pred_stacker_strict_full": 0.9,
+      "pred_stacker_strict_base": 0.8818
+    }
+  ],
+  "gate_e_decision": {
+    "verdict": "NO-GO",
+    "checks": {
+      "beats_both_point_mae": false,
+      "credible_bootstrap_ci_vs_both": false,
+      "no_spearman_rho_degradation": true
+    },
+    "path_a_primary_mae": 2.1756,
+    "spurs_mae": 2.1394,
+    "thermompnn_mae": 2.1925,
+    "diff_vs_spurs_ci95": [
+      -0.1547,
+      0.2587
+    ],
+    "diff_vs_thermompnn_ci95": [
+      -0.1332,
+      0.1194
+    ]
+  }
+}

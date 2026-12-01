@@ -1,0 +1,1008 @@
+{
+  "strict_zero_overlap__full": {
+    "clusters": 22,
+    "mutations": 67,
+    "in_slice_spurs_macro_mae": 1.6455,
+    "in_slice_thermompnn_macro_mae": 1.7239,
+    "best_candidate": {
+      "name": "gbdt_d1_l210_leaf10_uniform",
+      "family": "gbdt_shallow",
+      "params": {
+        "max_depth": 1,
+        "max_iter": 60,
+        "max_bins": 64,
+        "learning_rate": 0.05,
+        "l2_regularization": 10.0,
+        "min_samples_leaf": 10
+      },
+      "weight_mode": "uniform",
+      "feature_mode": "full",
+      "n_clusters": 22,
+      "n_mutations": 67,
+      "n_folds": 5,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "cv_cluster_macro_mae": 1.7337,
+      "cv_seed_macro_mae_std": 0.0,
+      "cv_row_mae": 1.5179,
+      "cv_spearman_rho": 0.298,
+      "regime": "strict_zero_overlap"
+    },
+    "top_10": [
+      {
+        "name": "gbdt_d1_l210_leaf10_uniform",
+        "family": "gbdt_shallow",
+        "params": {
+          "max_depth": 1,
+          "max_iter": 60,
+          "max_bins": 64,
+          "learning_rate": 0.05,
+          "l2_regularization": 10.0,
+          "min_samples_leaf": 10
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "cv_cluster_macro_mae": 1.7337,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.5179,
+        "cv_spearman_rho": 0.298,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "gbdt_d1_l250_leaf10_uniform",
+        "family": "gbdt_shallow",
+        "params": {
+          "max_depth": 1,
+          "max_iter": 60,
+          "max_bins": 64,
+          "learning_rate": 0.05,
+          "l2_regularization": 50.0,
+          "min_samples_leaf": 10
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "cv_cluster_macro_mae": 1.734,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.5017,
+        "cv_spearman_rho": 0.2685,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "huber_a50_e1.75_uniform",
+        "family": "huber",
+        "params": {
+          "alpha": 50.0,
+          "epsilon": 1.75
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.7462,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.4635,
+        "cv_spearman_rho": 0.2931,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "huber_a50_e1.35_uniform",
+        "family": "huber",
+        "params": {
+          "alpha": 50.0,
+          "epsilon": 1.35
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.7501,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.469,
+        "cv_spearman_rho": 0.2399,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "gbdt_d2_l250_leaf10_uniform",
+        "family": "gbdt_shallow",
+        "params": {
+          "max_depth": 2,
+          "max_iter": 60,
+          "max_bins": 64,
+          "learning_rate": 0.05,
+          "l2_regularization": 50.0,
+          "min_samples_leaf": 10
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "cv_cluster_macro_mae": 1.766,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.5541,
+        "cv_spearman_rho": 0.1518,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "gbdt_d2_l210_leaf10_uniform",
+        "family": "gbdt_shallow",
+        "params": {
+          "max_depth": 2,
+          "max_iter": 60,
+          "max_bins": 64,
+          "learning_rate": 0.05,
+          "l2_regularization": 10.0,
+          "min_samples_leaf": 10
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "cv_cluster_macro_mae": 1.7777,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.6418,
+        "cv_spearman_rho": 0.2178,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "ridge_a500_uniform",
+        "family": "ridge",
+        "params": {
+          "alpha": 500.0
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.7793,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.4701,
+        "cv_spearman_rho": 0.3479,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "gbdt_d1_l250_leaf10_cluster_balanced",
+        "family": "gbdt_shallow",
+        "params": {
+          "max_depth": 1,
+          "max_iter": 60,
+          "max_bins": 64,
+          "learning_rate": 0.05,
+          "l2_regularization": 50.0,
+          "min_samples_leaf": 10
+        },
+        "weight_mode": "cluster_balanced",
+        "feature_mode": "full",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "cv_cluster_macro_mae": 1.8354,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.4476,
+        "cv_spearman_rho": 0.311,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "ridge_a100_uniform",
+        "family": "ridge",
+        "params": {
+          "alpha": 100.0
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.8468,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.5802,
+        "cv_spearman_rho": 0.2846,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "gbdt_d2_l250_leaf10_cluster_balanced",
+        "family": "gbdt_shallow",
+        "params": {
+          "max_depth": 2,
+          "max_iter": 60,
+          "max_bins": 64,
+          "learning_rate": 0.05,
+          "l2_regularization": 50.0,
+          "min_samples_leaf": 10
+        },
+        "weight_mode": "cluster_balanced",
+        "feature_mode": "full",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "cv_cluster_macro_mae": 1.8534,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.479,
+        "cv_spearman_rho": 0.2839,
+        "regime": "strict_zero_overlap"
+      }
+    ]
+  },
+  "strict_zero_overlap__base_only": {
+    "clusters": 22,
+    "mutations": 67,
+    "in_slice_spurs_macro_mae": 1.6455,
+    "in_slice_thermompnn_macro_mae": 1.7239,
+    "best_candidate": {
+      "name": "ridge_a50_cluster_balanced",
+      "family": "ridge",
+      "params": {
+        "alpha": 50.0
+      },
+      "weight_mode": "cluster_balanced",
+      "feature_mode": "base_only",
+      "n_clusters": 22,
+      "n_mutations": 67,
+      "n_folds": 5,
+      "seeds": [
+        42
+      ],
+      "cv_cluster_macro_mae": 1.696,
+      "cv_seed_macro_mae_std": 0.0,
+      "cv_row_mae": 1.4142,
+      "cv_spearman_rho": 0.4161,
+      "regime": "strict_zero_overlap"
+    },
+    "top_10": [
+      {
+        "name": "ridge_a50_cluster_balanced",
+        "family": "ridge",
+        "params": {
+          "alpha": 50.0
+        },
+        "weight_mode": "cluster_balanced",
+        "feature_mode": "base_only",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.696,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.4142,
+        "cv_spearman_rho": 0.4161,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "ridge_a10_cluster_balanced",
+        "family": "ridge",
+        "params": {
+          "alpha": 10.0
+        },
+        "weight_mode": "cluster_balanced",
+        "feature_mode": "base_only",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.7057,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.4542,
+        "cv_spearman_rho": 0.4038,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "enet_a0.5_l10.2_cluster_balanced",
+        "family": "elastic_net",
+        "params": {
+          "alpha": 0.5,
+          "l1_ratio": 0.2
+        },
+        "weight_mode": "cluster_balanced",
+        "feature_mode": "base_only",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.7095,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.4199,
+        "cv_spearman_rho": 0.3878,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "enet_a0.2_l10.2_cluster_balanced",
+        "family": "elastic_net",
+        "params": {
+          "alpha": 0.2,
+          "l1_ratio": 0.2
+        },
+        "weight_mode": "cluster_balanced",
+        "feature_mode": "base_only",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.7098,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.445,
+        "cv_spearman_rho": 0.3964,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "ridge_a100_cluster_balanced",
+        "family": "ridge",
+        "params": {
+          "alpha": 100.0
+        },
+        "weight_mode": "cluster_balanced",
+        "feature_mode": "base_only",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.7127,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.4079,
+        "cv_spearman_rho": 0.4137,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "gbdt_d1_l250_leaf10_uniform",
+        "family": "gbdt_shallow",
+        "params": {
+          "max_depth": 1,
+          "max_iter": 60,
+          "max_bins": 64,
+          "learning_rate": 0.05,
+          "l2_regularization": 50.0,
+          "min_samples_leaf": 10
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "base_only",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "cv_cluster_macro_mae": 1.7149,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.4477,
+        "cv_spearman_rho": 0.3283,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "enet_a0.2_l10.5_cluster_balanced",
+        "family": "elastic_net",
+        "params": {
+          "alpha": 0.2,
+          "l1_ratio": 0.5
+        },
+        "weight_mode": "cluster_balanced",
+        "feature_mode": "base_only",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.7179,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.4322,
+        "cv_spearman_rho": 0.3861,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "enet_a0.05_l10.2_cluster_balanced",
+        "family": "elastic_net",
+        "params": {
+          "alpha": 0.05,
+          "l1_ratio": 0.2
+        },
+        "weight_mode": "cluster_balanced",
+        "feature_mode": "base_only",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.7187,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.4694,
+        "cv_spearman_rho": 0.3887,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "huber_a10_e1.35_uniform",
+        "family": "huber",
+        "params": {
+          "alpha": 10.0,
+          "epsilon": 1.35
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "base_only",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.7198,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.4869,
+        "cv_spearman_rho": 0.2365,
+        "regime": "strict_zero_overlap"
+      },
+      {
+        "name": "enet_a0.05_l10.5_cluster_balanced",
+        "family": "elastic_net",
+        "params": {
+          "alpha": 0.05,
+          "l1_ratio": 0.5
+        },
+        "weight_mode": "cluster_balanced",
+        "feature_mode": "base_only",
+        "n_clusters": 22,
+        "n_mutations": 67,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.7211,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 1.4657,
+        "cv_spearman_rho": 0.3829,
+        "regime": "strict_zero_overlap"
+      }
+    ]
+  },
+  "megascale_unexposed__full": {
+    "clusters": 43,
+    "mutations": 1461,
+    "in_slice_spurs_macro_mae": 1.342,
+    "in_slice_thermompnn_macro_mae": 1.4188,
+    "best_candidate": {
+      "name": "enet_a0.2_l10.8_uniform",
+      "family": "elastic_net",
+      "params": {
+        "alpha": 0.2,
+        "l1_ratio": 0.8
+      },
+      "weight_mode": "uniform",
+      "feature_mode": "full",
+      "n_clusters": 43,
+      "n_mutations": 1461,
+      "n_folds": 5,
+      "seeds": [
+        42
+      ],
+      "cv_cluster_macro_mae": 1.3689,
+      "cv_seed_macro_mae_std": 0.0,
+      "cv_row_mae": 0.8814,
+      "cv_spearman_rho": 0.6867,
+      "regime": "megascale_unexposed"
+    },
+    "top_10": [
+      {
+        "name": "enet_a0.2_l10.8_uniform",
+        "family": "elastic_net",
+        "params": {
+          "alpha": 0.2,
+          "l1_ratio": 0.8
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.3689,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.8814,
+        "cv_spearman_rho": 0.6867,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "enet_a0.2_l10.5_uniform",
+        "family": "elastic_net",
+        "params": {
+          "alpha": 0.2,
+          "l1_ratio": 0.5
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.3739,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.8716,
+        "cv_spearman_rho": 0.6881,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "enet_a0.5_l10.2_uniform",
+        "family": "elastic_net",
+        "params": {
+          "alpha": 0.5,
+          "l1_ratio": 0.2
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.3918,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.8853,
+        "cv_spearman_rho": 0.6847,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "enet_a0.5_l10.5_uniform",
+        "family": "elastic_net",
+        "params": {
+          "alpha": 0.5,
+          "l1_ratio": 0.5
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.4065,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.9205,
+        "cv_spearman_rho": 0.6804,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "gbdt_d1_l210_leaf10_uniform",
+        "family": "gbdt_shallow",
+        "params": {
+          "max_depth": 1,
+          "max_iter": 60,
+          "max_bins": 64,
+          "learning_rate": 0.05,
+          "l2_regularization": 10.0,
+          "min_samples_leaf": 10
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "cv_cluster_macro_mae": 1.4117,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.8983,
+        "cv_spearman_rho": 0.6461,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "huber_a50_e1.75_uniform",
+        "family": "huber",
+        "params": {
+          "alpha": 50.0,
+          "epsilon": 1.75
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.4174,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.877,
+        "cv_spearman_rho": 0.6754,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "gbdt_d1_l250_leaf10_uniform",
+        "family": "gbdt_shallow",
+        "params": {
+          "max_depth": 1,
+          "max_iter": 60,
+          "max_bins": 64,
+          "learning_rate": 0.05,
+          "l2_regularization": 50.0,
+          "min_samples_leaf": 10
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "cv_cluster_macro_mae": 1.4189,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.9046,
+        "cv_spearman_rho": 0.6395,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "enet_a0.05_l10.8_uniform",
+        "family": "elastic_net",
+        "params": {
+          "alpha": 0.05,
+          "l1_ratio": 0.8
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.4257,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.8678,
+        "cv_spearman_rho": 0.6843,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "huber_a50_e1.35_uniform",
+        "family": "huber",
+        "params": {
+          "alpha": 50.0,
+          "epsilon": 1.35
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.4261,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.8818,
+        "cv_spearman_rho": 0.6722,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "enet_a0.2_l10.2_uniform",
+        "family": "elastic_net",
+        "params": {
+          "alpha": 0.2,
+          "l1_ratio": 0.2
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "full",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.4271,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.8708,
+        "cv_spearman_rho": 0.6826,
+        "regime": "megascale_unexposed"
+      }
+    ]
+  },
+  "megascale_unexposed__base_only": {
+    "clusters": 43,
+    "mutations": 1461,
+    "in_slice_spurs_macro_mae": 1.342,
+    "in_slice_thermompnn_macro_mae": 1.4188,
+    "best_candidate": {
+      "name": "huber_a50_e1.75_uniform",
+      "family": "huber",
+      "params": {
+        "alpha": 50.0,
+        "epsilon": 1.75
+      },
+      "weight_mode": "uniform",
+      "feature_mode": "base_only",
+      "n_clusters": 43,
+      "n_mutations": 1461,
+      "n_folds": 5,
+      "seeds": [
+        42
+      ],
+      "cv_cluster_macro_mae": 1.337,
+      "cv_seed_macro_mae_std": 0.0,
+      "cv_row_mae": 0.8641,
+      "cv_spearman_rho": 0.6824,
+      "regime": "megascale_unexposed"
+    },
+    "top_10": [
+      {
+        "name": "huber_a50_e1.75_uniform",
+        "family": "huber",
+        "params": {
+          "alpha": 50.0,
+          "epsilon": 1.75
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "base_only",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.337,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.8641,
+        "cv_spearman_rho": 0.6824,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "huber_a10_e1.75_uniform",
+        "family": "huber",
+        "params": {
+          "alpha": 10.0,
+          "epsilon": 1.75
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "base_only",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.3376,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.8637,
+        "cv_spearman_rho": 0.6826,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "huber_a1_e1.75_uniform",
+        "family": "huber",
+        "params": {
+          "alpha": 1.0,
+          "epsilon": 1.75
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "base_only",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.3377,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.8636,
+        "cv_spearman_rho": 0.6825,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "huber_a50_e1.35_uniform",
+        "family": "huber",
+        "params": {
+          "alpha": 50.0,
+          "epsilon": 1.35
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "base_only",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.3384,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.8626,
+        "cv_spearman_rho": 0.6827,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "huber_a10_e1.35_uniform",
+        "family": "huber",
+        "params": {
+          "alpha": 10.0,
+          "epsilon": 1.35
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "base_only",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.3393,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.8622,
+        "cv_spearman_rho": 0.6827,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "huber_a1_e1.35_uniform",
+        "family": "huber",
+        "params": {
+          "alpha": 1.0,
+          "epsilon": 1.35
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "base_only",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.3397,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.8621,
+        "cv_spearman_rho": 0.6826,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "ridge_a1_uniform",
+        "family": "ridge",
+        "params": {
+          "alpha": 1.0
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "base_only",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.3428,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.8701,
+        "cv_spearman_rho": 0.6821,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "ridge_a10_uniform",
+        "family": "ridge",
+        "params": {
+          "alpha": 10.0
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "base_only",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.3428,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.8701,
+        "cv_spearman_rho": 0.6821,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "ridge_a50_uniform",
+        "family": "ridge",
+        "params": {
+          "alpha": 50.0
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "base_only",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.3429,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.8703,
+        "cv_spearman_rho": 0.6821,
+        "regime": "megascale_unexposed"
+      },
+      {
+        "name": "ridge_a100_uniform",
+        "family": "ridge",
+        "params": {
+          "alpha": 100.0
+        },
+        "weight_mode": "uniform",
+        "feature_mode": "base_only",
+        "n_clusters": 43,
+        "n_mutations": 1461,
+        "n_folds": 5,
+        "seeds": [
+          42
+        ],
+        "cv_cluster_macro_mae": 1.3431,
+        "cv_seed_macro_mae_std": 0.0,
+        "cv_row_mae": 0.8709,
+        "cv_spearman_rho": 0.6821,
+        "regime": "megascale_unexposed"
+      }
+    ]
+  }
+}
