@@ -367,3 +367,176 @@ def compute_structural_descriptors(
         delta_charge_ph7=d_chg,
         notes=notes,
     )
+
+
+def compute_descriptors_batch(
+    structure: ResolvedStructure,
+    mutations: list[ResolvedMutation],
+    interface_threshold: float = 0.10,
+    plddt_warning_threshold: float = 70.0,
+    contact_cutoff_angstrom: float = 8.0,
+) -> list[StructuralDescriptors]:
+    """Compute structural descriptors for many mutations on one structure (SASA/SSE once)."""
+    if not mutations:
+        return []
+    if structure.structure_source == "none" or not structure.file_path:
+        return [
+            compute_structural_descriptors(
+                structure, m, interface_threshold, plddt_warning_threshold, contact_cutoff_angstrom
+            )
+            for m in mutations
+        ]
+
+    atoms, _ = load_structure_atoms(Path(structure.file_path), use_author_fields=True)
+    aa_all = atoms[struc.filter_amino_acids(atoms)]
+    target_chain = structure.selected_chain
+    aa_chain = aa_all[aa_all.chain_id == target_chain]
+    heavy_chain = aa_chain[aa_chain.element != "H"]
+
+    # Precompute chain SASA once
+    chain_sasa_arr = struc.sasa(heavy_chain, vdw_radii="ProtOr") if len(heavy_chain) > 0 else np.array([])
+    chain_sasa_by_res: dict[tuple[int, str], float] = {}
+    if len(heavy_chain) > 0:
+        for i in range(len(heavy_chain)):
+            k = (int(heavy_chain.res_id[i]), str(heavy_chain.ins_code[i]).strip())
+            val = float(chain_sasa_arr[i])
+            if np.isfinite(val):
+                chain_sasa_by_res[k] = chain_sasa_by_res.get(k, 0.0) + val
+
+    # Precompute assembly SASA once (if multi-chain)
+    asm_atoms = atoms
+    if structure.assembly_file_path and Path(structure.assembly_file_path).exists():
+        asm_atoms, _ = load_structure_atoms(Path(structure.assembly_file_path), use_author_fields=True)
+    aa_asm = asm_atoms[struc.filter_amino_acids(asm_atoms)]
+    asm_chains = sorted({str(c) for c in aa_asm.chain_id})
+    multi_chain = len(asm_chains) > 1
+    asm_sasa_by_res: dict[tuple[str, int, str], float] = {}
+    if multi_chain:
+        heavy_asm = aa_asm[aa_asm.element != "H"]
+        if len(heavy_asm) > 0:
+            asm_sasa_arr = struc.sasa(heavy_asm, vdw_radii="ProtOr")
+            for i in range(len(heavy_asm)):
+                k = (str(heavy_asm.chain_id[i]), int(heavy_asm.res_id[i]), str(heavy_asm.ins_code[i]).strip())
+                val = float(asm_sasa_arr[i])
+                if np.isfinite(val):
+                    asm_sasa_by_res[k] = asm_sasa_by_res.get(k, 0.0) + val
+
+    # Precompute Cβ CellList once
+    use_aa = aa_asm if multi_chain else aa_chain
+    cb_mask = (use_aa.atom_name == "CB") | ((use_aa.res_name == "GLY") & (use_aa.atom_name == "CA"))
+    rep_atoms = use_aa[cb_mask]
+    rep_cell_list = struc.CellList(rep_atoms, cell_size=contact_cutoff_angstrom) if len(rep_atoms) > 0 else None
+    rep_index: dict[tuple[str, int, str], int] = {}
+    for idx in range(len(rep_atoms)):
+        k = (str(rep_atoms.chain_id[idx]), int(rep_atoms.res_id[idx]), str(rep_atoms.ins_code[idx]).strip())
+        if k not in rep_index:
+            rep_index[k] = idx
+
+    # Precompute SSE once
+    sse_by_res: dict[tuple[int, str], str] = {}
+    try:
+        sse_arr = struc.annotate_sse(aa_chain)
+        for r_idx, start_atom in enumerate(struc.get_residue_starts(aa_chain)):
+            k = (int(aa_chain.res_id[start_atom]), str(aa_chain.ins_code[start_atom]).strip())
+            code = str(sse_arr[r_idx])
+            sse_by_res[k] = {"a": "helix", "b": "sheet", "c": "coil"}.get(code, code)
+    except Exception:
+        pass
+
+    results: list[StructuralDescriptors] = []
+    for mut in mutations:
+        d_vol = (
+            round(RESIDUE_VOLUME_A3[mut.mut_aa] - RESIDUE_VOLUME_A3[mut.wt_aa], 2)
+            if mut.wt_aa in RESIDUE_VOLUME_A3 and mut.mut_aa in RESIDUE_VOLUME_A3
+            else None
+        )
+        d_hyd = (
+            round(KYTE_DOOLITTLE[mut.mut_aa] - KYTE_DOOLITTLE[mut.wt_aa], 2)
+            if mut.wt_aa in KYTE_DOOLITTLE and mut.mut_aa in KYTE_DOOLITTLE
+            else None
+        )
+        d_chg = round(CHARGE_PH7.get(mut.mut_aa, 0.0) - CHARGE_PH7.get(mut.wt_aa, 0.0), 2)
+
+        if not mut.has_coordinates or mut.chain_id is None or mut.auth_seq_id is None:
+            results.append(
+                StructuralDescriptors(
+                    descriptor_version="v1.0",
+                    biotite_version=biotite.__version__,
+                    structure_source=structure.structure_source,
+                    rsasa_chain=None,
+                    rsasa_assembly=None,
+                    delta_rsasa_interface=None,
+                    possible_oligomer_interface_flag=None,
+                    interface_threshold_used=interface_threshold,
+                    local_contacts_8a_intra=None,
+                    local_contacts_8a_inter=None,
+                    secondary_structure=None,
+                    local_plddt=mut.plddt,
+                    low_plddt_warning=(mut.plddt < plddt_warning_threshold) if mut.plddt is not None else None,
+                    plddt_threshold_used=plddt_warning_threshold,
+                    min_dist_metal_or_cofactor_angstrom=None,
+                    min_dist_unclassified_ligand_angstrom=None,
+                    delta_volume_a3=d_vol,
+                    delta_hydropathy=d_hyd,
+                    delta_charge_ph7=d_chg,
+                    notes=["3D structural descriptors unavailable (missing coordinates)."],
+                )
+            )
+            continue
+
+        ins = mut.ins_code.strip()
+        max_asa = MAX_ASA_TIEN_2013.get(mut.wt_aa.upper())
+        raw_c = chain_sasa_by_res.get((mut.auth_seq_id, ins))
+        rsasa_c = round(min(max(raw_c / max_asa, 0.0), 1.5), 4) if (raw_c is not None and max_asa) else None
+
+        if multi_chain:
+            raw_a = asm_sasa_by_res.get((mut.chain_id, mut.auth_seq_id, ins))
+            rsasa_a = round(min(max(raw_a / max_asa, 0.0), 1.5), 4) if (raw_a is not None and max_asa) else None
+            delta_r = round(rsasa_c - rsasa_a, 4) if (rsasa_c is not None and rsasa_a is not None) else None
+            iface_flag = (delta_r > interface_threshold) if delta_r is not None else None
+        else:
+            rsasa_a = rsasa_c
+            delta_r = 0.0 if rsasa_c is not None else None
+            iface_flag = False if delta_r is not None else None
+
+        intra_c, inter_c = 0, 0
+        rep_key = (mut.chain_id, mut.auth_seq_id, ins)
+        if rep_cell_list is not None and rep_key in rep_index:
+            t_idx = rep_index[rep_key]
+            nbrs = rep_cell_list.get_atoms(rep_atoms.coord[t_idx], radius=contact_cutoff_angstrom)
+            for idx in nbrs:
+                if int(idx) == t_idx:
+                    continue
+                if str(rep_atoms.chain_id[idx]) == mut.chain_id:
+                    intra_c += 1
+                else:
+                    inter_c += 1
+
+        results.append(
+            StructuralDescriptors(
+                descriptor_version="v1.0",
+                biotite_version=biotite.__version__,
+                structure_source=structure.structure_source,
+                rsasa_chain=rsasa_c,
+                rsasa_assembly=rsasa_a,
+                delta_rsasa_interface=delta_r,
+                possible_oligomer_interface_flag=iface_flag,
+                interface_threshold_used=interface_threshold,
+                local_contacts_8a_intra=intra_c,
+                local_contacts_8a_inter=inter_c,
+                secondary_structure=sse_by_res.get((mut.auth_seq_id, ins)),
+                local_plddt=mut.plddt if structure.structure_source == "alphafold_db" else None,
+                low_plddt_warning=(
+                    (mut.plddt < plddt_warning_threshold)
+                    if (structure.structure_source == "alphafold_db" and mut.plddt is not None)
+                    else None
+                ),
+                plddt_threshold_used=plddt_warning_threshold,
+                min_dist_metal_or_cofactor_angstrom=None,
+                min_dist_unclassified_ligand_angstrom=None,
+                delta_volume_a3=d_vol,
+                delta_hydropathy=d_hyd,
+                delta_charge_ph7=d_chg,
+            )
+        )
+    return results

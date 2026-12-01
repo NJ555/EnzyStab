@@ -1,0 +1,1405 @@
+{
+  "manifest_version": "enzystab_split_v1",
+  "dataset_release": "enzystab_phase1_v1",
+  "clustering_criteria": "mmseqs2 --min-seq-id 0.3 -c 0.8 --cov-mode 0",
+  "local_manifest_sha256": "1018f573185de8f1b8f428ce9f4498ed5050f490c1eb52e098d34c77956fddad",
+  "total_clusters": 85,
+  "total_mutations": 2092,
+  "split_totals": {
+    "calibration": {
+      "clusters": 20,
+      "mutations": 269,
+      "stabilizing": 37
+    },
+    "test": {
+      "clusters": 12,
+      "mutations": 126,
+      "stabilizing": 14
+    },
+    "train": {
+      "clusters": 53,
+      "mutations": 1697,
+      "stabilizing": 126
+    }
+  },
+  "foundation_pretraining_note": "no_known_supervised_overlap reflects audit against retrievable supervised stability-training corpora (MegaScale and ThermoMPNN fireprot_splits train+val); ESM-2 / ProteinMPNN pretraining corpora cannot be exhaustively audited.",
+  "clusters": [
+    {
+      "cluster_id": "008c43d87e5cde788e293d3e1be752a6fe6a16d91f6f777a362580e60ab5fcb5",
+      "split": "train",
+      "uniprot_accessions": [
+        "P00558",
+        "P00560"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 2,
+      "n_mutations": 10,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "031957d8a4ab5cd2f9408f43e35be859abeed6665afcaa9c819db4b32dfa904f",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "O26594"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "04dce6be060876de7c594b54e90d8bd498f9b5b8f0d8ec1877417204dc9023e4",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "P03706"
+      ],
+      "ec_top_classes": [
+        "EC 4"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 2,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "0a1b314cab08954e41723d34927c746d859f4ce08cc4c4c4ce93b614d17d469a",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "P00651"
+      ],
+      "ec_top_classes": [
+        "EC 4"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 66,
+      "n_stabilizing": 6,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "0f08a0f33648783b36fada752d56def0c2649349ef9dae080b01812e205a122f",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "P15917"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 18,
+      "n_stabilizing": 2,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "0fe8929653b48fd539a1271b08db911e37bbfaa924c221f2b7faee1bf39f4d20",
+      "split": "train",
+      "uniprot_accessions": [
+        "P18429"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "1577ea453dc47d9b6b12244b31bc553dd8995a5fc6ccf8bfa91a7bff9d71d715",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "P60848",
+        "P60849"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 9,
+      "n_stabilizing": 1,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "18ce8774082eb44bcdf965110e7973b4bcd2f2428fcf46ba8eacc781c852cf22",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "P00592",
+        "P00593"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 2,
+      "n_mutations": 13,
+      "n_stabilizing": 4,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "20469385d59672d51616253e240f7eb7da618f68a099947af68dff98d041db88",
+      "split": "train",
+      "uniprot_accessions": [
+        "O74035"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 14,
+      "n_stabilizing": 5,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "20763196f05a193ee16b396cfbdbc211069e598b55cb1bb41f364b2d7bb977d6",
+      "split": "train",
+      "uniprot_accessions": [
+        "O95363"
+      ],
+      "ec_top_classes": [
+        "EC 6"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 2,
+      "n_stabilizing": 1,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "20f4550ce817a707a9d8201bb13d4f1b97bbef2318dcae8710328510dda64d92",
+      "split": "test",
+      "uniprot_accessions": [
+        "P12497"
+      ],
+      "ec_top_classes": [
+        "EC 2",
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 1,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "243b1449a9686574c16167377e1286de5c062d846436380c1b1393c41cae3978",
+      "split": "train",
+      "uniprot_accessions": [
+        "P0A7Y4"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 64,
+      "n_stabilizing": 19,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "2a8ffc15d94d456dbca7e4be225a32906e20062273968015fecdd0bb873e3b71",
+      "split": "train",
+      "uniprot_accessions": [
+        "P00644"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 515,
+      "n_stabilizing": 13,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "30d4843c25e22ef3023613366a27fbf55fb2ba7816faa67687ee3a04535774cd",
+      "split": "train",
+      "uniprot_accessions": [
+        "P00952"
+      ],
+      "ec_top_classes": [
+        "EC 6"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "344b329eecb57ba3883c26a971b53f2541b302d66fd75a6936edfd4d2b67b3ae",
+      "split": "train",
+      "uniprot_accessions": [
+        "P35670"
+      ],
+      "ec_top_classes": [
+        "EC 7"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "34a50893822cc393c653941e703f4e22944c8e336a44f7f20e4fb0347a9da2cc",
+      "split": "train",
+      "uniprot_accessions": [
+        "P37001"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 3,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "39be17d9dad9e2133ec8d91017943fb8bb0ecc1f24a2b61aa785fe4a5f6e4597",
+      "split": "train",
+      "uniprot_accessions": [
+        "P00563"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "3e6267d623bc3caa67455652af0fc72942ae55e1351bf5411d8a38749fdf9678",
+      "split": "train",
+      "uniprot_accessions": [
+        "Q5SIY4"
+      ],
+      "ec_top_classes": [
+        "EC 1"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 4,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "40544c6fee0f15b6fe78d6ab7e5e27d8080224fe28dc0d6ca6f2e9a790dd24d4",
+      "split": "test",
+      "uniprot_accessions": [
+        "P0A6F5"
+      ],
+      "ec_top_classes": [
+        "EC 5"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 3,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "42e545c6d9a2a0d244c670f09b90175df3dd6cdf2ce80cdeb136fb730389ffd5",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "P06182"
+      ],
+      "ec_top_classes": [
+        "EC 4"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 1,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "431fc32e05c18762846532fd91405d98c6ca057ccead628ce0b91f37689238dc",
+      "split": "test",
+      "uniprot_accessions": [
+        "P00811"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "462c157a4444fcbfb9ba57b67f342db52b80887f3370f552ba8e2109caa035e2",
+      "split": "train",
+      "uniprot_accessions": [
+        "P14679"
+      ],
+      "ec_top_classes": [
+        "EC 1"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 4,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "4b7dba4387cd61f02a30a3038aad744d5bb365da4612c6fdeee7b3cb7efb0ff4",
+      "split": "train",
+      "uniprot_accessions": [
+        "P00698",
+        "P61626",
+        "P81708"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 3,
+      "n_mutations": 179,
+      "n_stabilizing": 21,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "4b914a2e7f35e327dc507cedbc17fbd07de715fb95b4f2f3c4eea82a4f2a27c5",
+      "split": "train",
+      "uniprot_accessions": [
+        "P22069"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 4,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "4d29fd09ba426cc617b6e576d98a128ec8eacdad5c5c1704381f32f5b0963348",
+      "split": "train",
+      "uniprot_accessions": [
+        "P00750"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 6,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "4e70929f05e64a0d12300d6157bc22784cd6cbdb96c5d4a326834d6a5e702786",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "O49003"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "4fb703391b12524d83aeecac9da3eae967ffda06535881fadbb2d4f30ccc5f5d",
+      "split": "train",
+      "uniprot_accessions": [
+        "P29768"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 2,
+      "n_stabilizing": 2,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "5265ffe282eb1bd1994e9cf6866a200bcce5af28064483c061730d974d9e7dc2",
+      "split": "test",
+      "uniprot_accessions": [
+        "P12528"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 7,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "533a39e5e467211150fe277f12d94d180033ab653024c8c53723253222445e07",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "P0A827"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 3,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "65651923100fb515dfd2a935efa49fecb017d7a5fd8717ebcfdd06e9acb14c7f",
+      "split": "train",
+      "uniprot_accessions": [
+        "P13444"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 1,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "695da3aa3fa9c5ba380aafa00c5355c4ae2deb17596ac770bc371fc67ebc0479",
+      "split": "train",
+      "uniprot_accessions": [
+        "Q23551"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 1,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "6b2187eb6a4678f10443ecac4777ac46adc71710febc3f08118dd010bef5940f",
+      "split": "train",
+      "uniprot_accessions": [
+        "P0AFG6",
+        "P11961"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 2,
+      "n_mutations": 51,
+      "n_stabilizing": 17,
+      "spurs_exposure": "known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "6cbab5301755e3eb8cb8bfef7b6c74e31fa145b9ed91b077c84148c7bfbf8961",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "P23540"
+      ],
+      "ec_top_classes": [
+        "EC 4"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 9,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "6e73755f5f0bf5435a0bfd154926b563d80be8af8876d989f7e788a7d2c11eeb",
+      "split": "train",
+      "uniprot_accessions": [
+        "P04179",
+        "P9WGE7"
+      ],
+      "ec_top_classes": [
+        "EC 1"
+      ],
+      "n_sequences": 2,
+      "n_mutations": 2,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "6f19c335353a15abb63c4755891735c06f5cb7fe477b3e9a603fbaa93bc0070d",
+      "split": "train",
+      "uniprot_accessions": [
+        "Q88IY3"
+      ],
+      "ec_top_classes": [
+        "EC 1"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 1,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "71e782d4f05f008fa2b29e4fb7d2213a124d98a26803ada4d976403bb76ff1d2",
+      "split": "train",
+      "uniprot_accessions": [
+        "P07739"
+      ],
+      "ec_top_classes": [
+        "EC 1"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 2,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "763da12351b8cdbb8f47c650cc2585cee07a8d856c52a2a3df4d573d75eb420b",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "P69797"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 3,
+      "n_stabilizing": 1,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "7c2c9a4005a08f9f8ed2ce2e3b7d9432dd39547abafef80ffab6adbb89753b2c",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "P62942"
+      ],
+      "ec_top_classes": [
+        "EC 5"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 42,
+      "n_stabilizing": 2,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "7d9de6392f8db1bda6633994f87a7c1ce26f1ea75c967742d4ddec5ec9071f36",
+      "split": "train",
+      "uniprot_accessions": [
+        "Q97ZL0"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 3,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "80d7199c8d1550a5ba8387043481c1acf0f070df410b47c2bc1375584b59bdf1",
+      "split": "test",
+      "uniprot_accessions": [
+        "P38398"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 22,
+      "n_stabilizing": 3,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "90397a156f87a91b9bb1e01e97437e9f353b3b37025d48c3c0efdf77fe4ccaf8",
+      "split": "train",
+      "uniprot_accessions": [
+        "P06213"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 1,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "92e1e61975526bcf28604ded5d205478f67550e94bdc5d56f39aae606bf14f9d",
+      "split": "train",
+      "uniprot_accessions": [
+        "P00782"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 8,
+      "n_stabilizing": 3,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "93edfe758b4a7f9a485968aabb634be60a93ec728fd5ab31ccce588cee939242",
+      "split": "train",
+      "uniprot_accessions": [
+        "P0A9D2"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "9ac9f493ed92b65cc3c170bb4a20c9666f2de6cb99c223fe58d4027f1f24e8af",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "Q8WZ42"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 12,
+      "n_stabilizing": 8,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "9e500a5efb82a6ed4a12b0f068e9c1f05098828af432b2356875c2f3c9a8a64a",
+      "split": "train",
+      "uniprot_accessions": [
+        "Q7KIF2"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 3,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "9e7d7130805f2344b7b71e407fd84a697a46542d63709677256480f1658ae226",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "P61823"
+      ],
+      "ec_top_classes": [
+        "EC 4"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 7,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "a00bb1f028ba82555bdad2e3d6c96b2fd930db7588f192d076522258e4ea5269",
+      "split": "test",
+      "uniprot_accessions": [
+        "P05798"
+      ],
+      "ec_top_classes": [
+        "EC 4"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 63,
+      "n_stabilizing": 8,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "a0e05a1043ddefae2891c19d9284d24cafc4b6e14cc9c31623ea5f3269104e63",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "P07445"
+      ],
+      "ec_top_classes": [
+        "EC 5"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 8,
+      "n_stabilizing": 3,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "a2bb45b1deb9d8a8c56aa33e2071b1ba1f8bd5ad72c050c1e28df73b7f04dac3",
+      "split": "train",
+      "uniprot_accessions": [
+        "P00942"
+      ],
+      "ec_top_classes": [
+        "EC 5"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 8,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "a9dcd87116c202495476334c8b856bcf5c0d2ce9a4f6224debd51e37d9fe2207",
+      "split": "train",
+      "uniprot_accessions": [
+        "P48052"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 0,
+      "spurs_exposure": "known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "abda0b3a5aa96aaa72c6b8e345ebbb67db0936532456cd861c94257224f9babc",
+      "split": "train",
+      "uniprot_accessions": [
+        "P08659"
+      ],
+      "ec_top_classes": [
+        "EC 1"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 4,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "ac3f4e8a53ae4c04692052fb3961662bc93addbad5ebcfed837132d6f0bf46ce",
+      "split": "train",
+      "uniprot_accessions": [
+        "P30289"
+      ],
+      "ec_top_classes": [
+        "EC 4"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 8,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "adbdcf8061aad24d0bade6be3aad8807528c75eb33110f240b21ae291b25af79",
+      "split": "train",
+      "uniprot_accessions": [
+        "P96110"
+      ],
+      "ec_top_classes": [
+        "EC 1"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 3,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "ae372e92c280c531aebbd4b272360911a6ff99bfe3624e03195cd7b5de120c92",
+      "split": "test",
+      "uniprot_accessions": [
+        "P03958"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 1,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "b18dec6bdbf2816e497af46d99ec2e0dc350ad21a307a8bb884b1ba54b9da7b2",
+      "split": "train",
+      "uniprot_accessions": [
+        "Q99728"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 2,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "bfb0c691493b552212f52a3e68ec9d6c2e67dc37339f19b6e71c22fd202292f8",
+      "split": "train",
+      "uniprot_accessions": [
+        "P06241",
+        "P12931"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 2,
+      "n_mutations": 50,
+      "n_stabilizing": 1,
+      "spurs_exposure": "known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "c06a368e2f691da0f477c9d488c0837fa51bdf7e62359d77ef754aac14c2a606",
+      "split": "test",
+      "uniprot_accessions": [
+        "P21873"
+      ],
+      "ec_top_classes": [
+        "EC 1"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 4,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "c1179b708563ec0df96931e73ef0a95ebbc661a7fe0020f9b224a2fd34873938",
+      "split": "train",
+      "uniprot_accessions": [
+        "P22307"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "c2018d98624030e1c2c0280935cf65442c0089a60a0e5f00edad074b6f380947",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "Q16595"
+      ],
+      "ec_top_classes": [
+        "EC 1"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 13,
+      "n_stabilizing": 1,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "c7fb9fc96e9e0aabc1a454ba36086dc00a2fc71387e8d5fb44a50d830b27d697",
+      "split": "train",
+      "uniprot_accessions": [
+        "P07170",
+        "P16304",
+        "P69441"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 3,
+      "n_mutations": 9,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "c9c4ef97b0e66cb20b51ba90e5889a0467f8155ef356c7a5a74914f06b91d468",
+      "split": "train",
+      "uniprot_accessions": [
+        "P62593"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 2,
+      "n_stabilizing": 1,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "c9dfb43fec9bd87b86a564b78b608e94c0121160085423c79d9a050e68c618b7",
+      "split": "train",
+      "uniprot_accessions": [
+        "P00929",
+        "P0A877",
+        "P0A878"
+      ],
+      "ec_top_classes": [
+        "EC 4"
+      ],
+      "n_sequences": 2,
+      "n_mutations": 43,
+      "n_stabilizing": 3,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "ca1cb74d4ae600dbacb1aa126c209754036d452a9f0de123f91d74d3de8b6d14",
+      "split": "train",
+      "uniprot_accessions": [
+        "P00818",
+        "P07311"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 2,
+      "n_mutations": 24,
+      "n_stabilizing": 1,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "cbbfcc670c8d3cfe5351d9417fad177009931986ab5207bc8bd5898e389de502",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "P11309"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 4,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "ce1f3d587de57cc79eaf0f33d9e569d3e2480104200ef21b5879f3a7329d1a0c",
+      "split": "test",
+      "uniprot_accessions": [
+        "P00509"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 18,
+      "n_stabilizing": 1,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "ce750d1bae7a71ff05c0a27b181fd3f8ddb48d850c6093dd191b58be512406cd",
+      "split": "train",
+      "uniprot_accessions": [
+        "P03962"
+      ],
+      "ec_top_classes": [
+        "EC 4"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 4,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "d1308d7c7ce51f8c3ab368895a4b7e21c3f8ded387325d5d82051c2d9fbe1f6a",
+      "split": "train",
+      "uniprot_accessions": [
+        "P45481"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "d2fc45ff347238e2b6877304988c9d05b3616bd04bc7b8631ed7f991d0eeb175",
+      "split": "test",
+      "uniprot_accessions": [
+        "P9WKK7"
+      ],
+      "ec_top_classes": [
+        "EC 4"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "d3b5bfd4822a9ca61dfb9fc1fe63ecd81bed4a5e5d88bf7fdd978328531a8247",
+      "split": "train",
+      "uniprot_accessions": [
+        "P23074"
+      ],
+      "ec_top_classes": [
+        "EC 2",
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 4,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "d48d98649de9755382aee47937e82df9878efe73834ef57606a839407b3759c8",
+      "split": "train",
+      "uniprot_accessions": [
+        "P06709"
+      ],
+      "ec_top_classes": [
+        "EC 6"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 9,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "d7f79ce8bdb352a10c3a567c988cde9e8bbed03aa7aece246fb5595a8a5a11c5",
+      "split": "test",
+      "uniprot_accessions": [
+        "P27302"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 2,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "d8766228613d90eec8b5d683e0b08d0ac0a267d8b20d557e73af40590e9ea5bb",
+      "split": "train",
+      "uniprot_accessions": [
+        "Q13526"
+      ],
+      "ec_top_classes": [
+        "EC 5"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 67,
+      "n_stabilizing": 1,
+      "spurs_exposure": "known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "d9db51480ba95a7a1d44dd8e1877fe464b59105cd916b606bfdf41e4a3182b28",
+      "split": "train",
+      "uniprot_accessions": [
+        "Q9REI6"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 4,
+      "n_stabilizing": 2,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "d9fc79386f5526c967b0d5b31bf5d0a5c90e715870f3b6c45418a179469d91cf",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "O43353"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "de92bb2c148a1798d982ed915a5705887099446b1b6b43a864c893266f2e2675",
+      "split": "train",
+      "uniprot_accessions": [
+        "P00648"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 166,
+      "n_stabilizing": 9,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "e193a4b689d70ba3b38c9f812a9b212e4ec24cec07f6c90f0600341c8b0c77f5",
+      "split": "train",
+      "uniprot_accessions": [
+        "P0ABQ4"
+      ],
+      "ec_top_classes": [
+        "EC 1"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 108,
+      "n_stabilizing": 5,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "e3378761cbe3ab6bd86e3648295582478226988d4bace0119bb9a66a92fe7abe",
+      "split": "train",
+      "uniprot_accessions": [
+        "P20533"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 23,
+      "n_stabilizing": 1,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "e6a24c903c1ef211037c64a6835a8a484f48b17be1cae50d6998913f21acf7d4",
+      "split": "test",
+      "uniprot_accessions": [
+        "P00918"
+      ],
+      "ec_top_classes": [
+        "EC 4"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 3,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "ea7f51ffbb3c5f6893fd01d8ad34ef1a6ce5ee2641b16c83904296a7f22d6e9f",
+      "split": "train",
+      "uniprot_accessions": [
+        "P00720"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 259,
+      "n_stabilizing": 17,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "f1c95f90cb66ef3fe563de977581980576e42b59b10fe827126dfc9ead1003d3",
+      "split": "train",
+      "uniprot_accessions": [
+        "O60260"
+      ],
+      "ec_top_classes": [
+        "EC 2"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 5,
+      "n_stabilizing": 0,
+      "spurs_exposure": "known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "f2064963afa2628e47b3984183701a2482fd5980f70d0abba5a6511260ec76b7",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "P21695"
+      ],
+      "ec_top_classes": [
+        "EC 1"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 6,
+      "n_stabilizing": 2,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "f394941c6d3bbf1077fef23ee1c2334aa2895803871474bc78f7429084d49915",
+      "split": "calibration",
+      "uniprot_accessions": [
+        "O61594",
+        "P22505"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 2,
+      "n_mutations": 50,
+      "n_stabilizing": 6,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    },
+    {
+      "cluster_id": "f42c1fcb44fcce2f288654b07a59697065533a9b3104263acc67947043f294a1",
+      "split": "train",
+      "uniprot_accessions": [
+        "P00807"
+      ],
+      "ec_top_classes": [
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 1,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "fe026b8204820ec918b95f461790bcdba78587a956209f84c541f65e2ef268c0",
+      "split": "train",
+      "uniprot_accessions": [
+        "P02185"
+      ],
+      "ec_top_classes": [
+        "EC 1"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 2,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "known_supervised_overlap",
+      "joint_zero_overlap": false
+    },
+    {
+      "cluster_id": "ff5b60726045931eac6ffded29c60eea2f28472d18122f0249a28276deb088c0",
+      "split": "train",
+      "uniprot_accessions": [
+        "P12823"
+      ],
+      "ec_top_classes": [
+        "EC 2",
+        "EC 3"
+      ],
+      "n_sequences": 1,
+      "n_mutations": 4,
+      "n_stabilizing": 0,
+      "spurs_exposure": "no_known_supervised_overlap",
+      "thermompnn_exposure": "no_known_supervised_overlap",
+      "joint_zero_overlap": true
+    }
+  ]
+}

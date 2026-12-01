@@ -89,3 +89,56 @@ def run_thermompnn(
         )
     raw_result["predictions"] = normalized_preds
     return raw_result
+
+
+def run_thermompnn_batch(
+    config: ThermoMPNNConfig,
+    jobs: list[dict[str, Any]],
+    work_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Execute ThermoMPNN over multiple PDB/chain jobs in one subprocess."""
+    if not config.python_executable.exists():
+        raise FileNotFoundError(f"ThermoMPNN python not found: {config.python_executable}")
+    if not config.repo_dir.exists():
+        raise FileNotFoundError(f"ThermoMPNN repo not found: {config.repo_dir}")
+    if not config.checkpoint_path.exists():
+        raise FileNotFoundError(f"ThermoMPNN checkpoint not found: {config.checkpoint_path}")
+
+    runner_path = Path(__file__).resolve().parent / "thermompnn_runner.py"
+    with tempfile.TemporaryDirectory(dir=work_dir) as tmp:
+        tmp_path = Path(tmp)
+        req_path = tmp_path / "request.json"
+        res_path = tmp_path / "result.json"
+        manifest = {
+            "repo_dir": str(config.repo_dir),
+            "checkpoint_path": str(config.checkpoint_path),
+            "jobs": jobs,
+        }
+        req_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+        proc = subprocess.run(
+            [str(config.python_executable), str(runner_path), "--manifest", str(req_path), "--out", str(res_path)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0:
+            raise RuntimeError(
+                f"ThermoMPNN batch runner failed (code {proc.returncode}).\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
+            )
+        raw_result = json.loads(res_path.read_text(encoding="utf-8"))
+
+    for job in raw_result.get("jobs", []):
+        norm_preds = []
+        for row in job.get("predictions", []):
+            norm: NormalizedDDG = normalize_ddg(row["ddg_raw"], "thermompnn")
+            norm_preds.append(
+                {
+                    **row,
+                    "ddg_enzystab_kcal_mol": norm.ddg_enzystab_kcal_mol,
+                    "stability_class": norm.stability_class.value,
+                    "source_sign_multiplier": norm.source_sign_multiplier,
+                    "source_unit": norm.source_unit,
+                }
+            )
+        job["predictions"] = norm_preds
+    return raw_result

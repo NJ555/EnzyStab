@@ -1,0 +1,22 @@
+{
+  "experiment_id": "E1",
+  "dataset_release": "enzystab_phase1_v1",
+  "split_manifest": "artifacts/processed/split_manifest_v1.csv",
+  "features_parquet": "artifacts/processed/benchmark_dataset_with_features.parquet",
+  "seed": 42,
+  "bootstrap_resamples": 10000,
+  "primary_metric": "cluster_macro_mae",
+  "models": {
+    "thermompnn": {
+      "repo_commit": "370f76ec2bd929f7425e311d8df04a0d094990f",
+      "checkpoint": "artifacts/baselines/ThermoMPNN/models/thermoMPNN_default.pt"
+    },
+    "spurs": {
+      "repo_commit": "70cbb99af5cdf1f6da392389aaf93fd245610efb",
+      "hf_repo_id": "cyclization9/SPURS"
+    },
+    "physicochemical_ridge": {"alpha": 10.0},
+    "physicochemical_gbdt": {"max_depth": 4, "max_iter": 150},
+    "esm2_8m_seq_ridge": {"model": "esm2_t6_8M_UR50D", "alpha": 500.0}
+  }
+}

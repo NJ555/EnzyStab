@@ -1,0 +1,14 @@
+# Isolated SPURS CPU inference environment (artifacts/envs/spurs)
+# Install torch CPU separately first:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+omegaconf>=2.3,<2.4
+huggingface_hub>=0.20
+fair-esm>=2.0.0
+biopython>=1.79,<1.89
+einops>=0.6
+e3nn>=0.5.6
+fairscale>=0.4.13
+numpy>=1.24,<2.3
+pandas>=2.2,<2.4
+joblib>=1.4
+tqdm>=4.66
