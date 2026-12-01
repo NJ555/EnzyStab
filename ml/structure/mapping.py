@@ -180,7 +180,13 @@ def extract_chain_structure_residues(structure_path: Path, chain_id: str) -> lis
     return residues
 
 
-def _fetch_sifts_range(pdb_id: str, uniprot_acc: str | None, chain_id: str, cache_dir: Path) -> str | None:
+def _fetch_sifts_range(
+    pdb_id: str,
+    uniprot_acc: str | None,
+    chain_id: str,
+    cache_dir: Path,
+    offline_only: bool = False,
+) -> str | None:
     if not pdb_id or not uniprot_acc:
         return None
     pid = pdb_id.lower()
@@ -189,6 +195,8 @@ def _fetch_sifts_range(pdb_id: str, uniprot_acc: str | None, chain_id: str, cach
         if cache_file.exists():
             import json
             data = json.loads(cache_file.read_text(encoding="utf-8"))
+        elif offline_only:
+            return None
         else:
             url = f"https://www.ebi.ac.uk/pdbe/api/mappings/uniprot/{pid}"
             with httpx.Client(timeout=15.0, headers={"User-Agent": "EnzyStab-Phase2"}) as client:
@@ -229,6 +237,7 @@ def build_sequence_structure_mapping(
     cache_dir: Path,
     min_identity: float = 0.80,
     min_coverage: float = 0.50,
+    offline_only: bool = False,
 ) -> SequenceStructureMapping:
     """Align input & canonical sequences to resolved structure chain residues."""
     input_seq = protein.normalized_sequence
@@ -360,7 +369,11 @@ def build_sequence_structure_mapping(
         )
 
     sifts_range = _fetch_sifts_range(
-        structure.pdb_id or "", protein.uniprot_accession, structure.selected_chain, cache_dir
+        structure.pdb_id or "",
+        protein.uniprot_accession,
+        structure.selected_chain,
+        cache_dir,
+        offline_only=offline_only,
     )
 
     return SequenceStructureMapping(

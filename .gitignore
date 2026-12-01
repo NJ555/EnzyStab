@@ -17,6 +17,9 @@ node_modules/
 .next/
 out/
 dist/
+frontend/public/molstar/
+*.tsbuildinfo
+next-env.d.ts
 
 # Local artifacts, raw datasets, model checkpoints, and caches
 artifacts/

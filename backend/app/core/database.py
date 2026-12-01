@@ -4,10 +4,9 @@ from __future__ import annotations
 
 import datetime as dt
 from pathlib import Path
-from typing import Generator
 
 from sqlalchemy import DateTime, Float, Integer, String, Text, create_engine, event
-from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 
 class Base(DeclarativeBase):
@@ -35,7 +34,7 @@ class PredictionRunRecord(Base):
     model_version: Mapped[str] = mapped_column(String(128))
     ddg_enzystab_kcal_mol: Mapped[float | None] = mapped_column(Float, nullable=True)
     stability_class: Mapped[str | None] = mapped_column(String(32), nullable=True)
-    status: Mapped[str] = mapped_column(String(32))  # "completed", "blocked_no_structure", "failed"
+    status: Mapped[str] = mapped_column(String(32))
     cache_hit: Mapped[int] = mapped_column(Integer, default=0)
     result_json: Mapped[str] = mapped_column(Text)
 
@@ -53,11 +52,41 @@ class ContentCacheRecord(Base):
     payload_json: Mapped[str] = mapped_column(Text)
 
 
+class ScanJobRecord(Base):
+    __tablename__ = "scan_jobs"
+
+    job_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    job_type: Mapped[str] = mapped_column(String(32))  # "site_saturation", "range", "full_chain", "offline_demo"
+    queue_status: Mapped[str] = mapped_column(String(32), index=True)  # "queued", "running", "completed", "failed", "blocked"
+    created_at: Mapped[dt.datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: dt.datetime.now(dt.timezone.utc)
+    )
+    updated_at: Mapped[dt.datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: dt.datetime.now(dt.timezone.utc)
+    )
+    worker_lease: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    progress_pct: Mapped[float] = mapped_column(Float, default=0.0)
+    total_variants: Mapped[int] = mapped_column(Integer, default=0)
+    completed_variants: Mapped[int] = mapped_column(Integer, default=0)
+    failed_variants: Mapped[int] = mapped_column(Integer, default=0)
+    uniprot_accession: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    protein_name: Mapped[str | None] = mapped_column(String(256), nullable=True)
+    sequence_hash: Mapped[str] = mapped_column(String(64), index=True)
+    structure_source: Mapped[str] = mapped_column(String(32), default="none")
+    structure_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    chain_id: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    error_code: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    request_json: Mapped[str] = mapped_column(Text)
+    summary_json: Mapped[str] = mapped_column(Text, default="{}")
+    results_path: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
 def create_sqlite_engine(db_path: Path):
     db_path.parent.mkdir(parents=True, exist_ok=True)
     engine = create_engine(
         f"sqlite:///{db_path.as_posix()}",
-        connect_args={"check_same_thread": False},
+        connect_args={"check_same_thread": False, "timeout": 30.0},
         future=True,
     )
 
@@ -66,6 +95,7 @@ def create_sqlite_engine(db_path: Path):
         cursor = dbapi_connection.cursor()
         cursor.execute("PRAGMA journal_mode=WAL;")
         cursor.execute("PRAGMA synchronous=NORMAL;")
+        cursor.execute("PRAGMA busy_timeout=15000;")
         cursor.execute("PRAGMA foreign_keys=ON;")
         cursor.close()
 
