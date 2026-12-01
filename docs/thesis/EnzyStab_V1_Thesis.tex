@@ -1,0 +1,351 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\onehalfspacing
+\definecolor{navy}{HTML}{0F172A}
+\definecolor{teal}{HTML}{0F766E}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=teal,
+  urlcolor=teal,
+  pdftitle={EnzyStab V1: Leakage-Controlled, Uncertainty-Calibrated, Functional-Context-Aware Workbench for Enzyme Point-Mutation Stability Triage},
+  pdfauthor={Neeraj Jayaswal}
+}
+
+\begin{document}
+
+% ==============================================================================
+% TITLE PAGE
+% ==============================================================================
+\begin{titlepage}
+  \centering
+  \vspace*{0.6cm}
+  {\Large \textbf{ENZYSTAB V1: LEAKAGE-CONTROLLED, UNCERTAINTY-CALIBRATED, FUNCTIONAL-CONTEXT-AWARE WORKBENCH FOR ENZYME POINT-MUTATION STABILITY TRIAGE}\par}
+  \vspace{1.2cm}
+  {\large \textit{A Major Project Thesis Submitted in Partial Fulfillment of the Requirements for the Degree of}\par}
+  \vspace{0.4cm}
+  {\Large \textbf{Bachelor of Technology in Biotechnology}\par}
+  \vspace{1.2cm}
+  {\large Submitted by:\par}
+  \vspace{0.2cm}
+  {\Large \textbf{Neeraj Jayaswal}\par}
+  {\large Roll No.: \textbf{23111032}\par}
+  \vspace{1.8cm}
+  \includegraphics[width=0.88\textwidth]{../figures/fig5_ui_molstar_demo.png}\par
+  \vfill
+  {\large \textbf{Department of Biotechnology}\par}
+  {\large \textbf{Dr. B. R. Ambedkar National Institute of Technology Jalandhar}\par}
+  {\large Punjab, India --- December 2026\par}
+\end{titlepage}
+
+% ==============================================================================
+% FRONT MATTER
+% ==============================================================================
+\pagenumbering{roman}
+
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+I hereby declare that the work presented in this Major Project thesis titled \emph{``EnzyStab V1: Leakage-Controlled, Uncertainty-Calibrated, Functional-Context-Aware Workbench for Enzyme Point-Mutation Stability Triage''} is an authentic record of my original research and software engineering work carried out in the Department of Biotechnology, Dr. B. R. Ambedkar National Institute of Technology Jalandhar. All primary measurements, cross-validation runs, statistical tests, and product benchmarks reported herein correspond directly to the reproducible baseline tagged \texttt{v1.0.0-enzystab-v1} (\texttt{c0b6d79}). Upstream third-party datasets, checkpoints, and open-source tools are explicitly cited and governed under their respective licenses without unauthorized raw dataset redistribution.
+
+\vspace{1.5cm}
+\noindent\textbf{Neeraj Jayaswal} (Roll No. \texttt{23111032})\\
+B.Tech Biotechnology, Dr. B. R. Ambedkar National Institute of Technology Jalandhar\\
+Date: December 2026
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Computational prediction of thermostability changes ($\Delta\Delta G$) upon single amino-acid substitution promises to accelerate rational enzyme engineering. However, routine protein stability tools fail to translate reliably into industrial and academic biotechnology workflows due to four systematic pitfalls: (i) sequence-homology and supervised training-corpus leakage that understate unseen-enzyme prediction error; (ii) silent sign-convention inversions and residue-numbering offsets between canonical UniProt sequences and Protein Data Bank (PDB) coordinate files; (iii) monomer-centric processing that overlooks biological-assembly oligomer interfaces and confuses crystallization buffers for biological cofactors; and (iv) conflation of thermodynamic stability ($\Delta\Delta G < 0$) with preserved catalytic activity.
+
+To resolve these gaps under a strict zero-cost ($\text{INR }0$) local workstation constraint, this thesis presents \textbf{EnzyStab V1}, a pre-registered, leakage-controlled scientific workbench built across eight verification gates (Gates A--H). Harmonizing \texttt{FireProtDB 2.0} ($12{,}915{,}271$ raw measurements) and \texttt{ThermoMutDB 2.0} ($15{,}098$ rows) yielded $2{,}092$ verified clean enzyme mutations across $97$ sequences and $85$ MMseqs2 $30\%$-identity clusters (\texttt{train}: $53$, \texttt{calibration}: $20$, \texttt{test}: $12$; $66.2\%$ \texttt{EC~3} Hydrolase skew explicitly disclosed). Homology screening against \texttt{MegaScale} ($740{,}205$ sequences) and \texttt{fireprot\_splits.pkl} verified $100\%$ zero known supervised-training overlap across all calibration and test clusters.
+
+Under pre-registered Experiment E1 on the untouched common \texttt{test} partition ($10$ clusters, $117$ mutations), side-by-side MIT-licensed inverse-folding baselines \textbf{SPURS} ($\text{MAE} = 2.1394\text{ kcal/mol}$, $95\%$ CI $[0.8788, 3.8500]$, $\text{PR-AUC} = 0.6642$) and \textbf{ThermoMPNN} ($\text{MAE} = 2.1925\text{ kcal/mol}$, $[0.9569, 3.9154]$, Spearman $\rho = 0.4602$) achieved statistical parity ($\Delta\text{MAE} = -0.0530$, CI $[-0.2713, +0.1051]$), while ThermoMPNN executed ${\sim}14\times$ faster on CPU ($0.53\text{ s}$ vs.\ $7.52\text{ s}$ median) with ${\sim}3\times$ lower peak RSS memory ($1{,}868\text{ MB}$ vs.\ $5{,}684\text{ MB}$). Contrastive evaluation on \texttt{MegaScale}-overlapping clusters ($0.6218$--$0.7176\text{ kcal/mol}$ MAE) proved that overlapping benchmarks understate unseen-enzyme error by $2\times$--$3\times$. In Experiment E2, a pre-registered L1-regularized ElasticNet meta-stacker (\texttt{Path A}, MAE $2.1756$) failed to outperform SPURS ($\Delta = +0.0362$, CI $[-0.1547, +0.2587]$), resulting in an evidence-based Gate E \textbf{NO-GO} rejection; V1 consequently presents SPURS and ThermoMPNN side-by-side alongside explicit inter-model disagreement ($|\Delta\Delta G_{\text{SPURS}} - \Delta\Delta G_{\text{ThermoMPNN}}|$).
+
+Experiment E4 established cluster-exchangeable conformal calibration on $M = 19 < 20$ common-eligible calibration clusters ($255$ mutations), explicitly labeled \emph{exploratory / coarse}. Marginal per-mutation bands (\texttt{cluster\_single\_rep\_90}: $\pm 5.3131$ / $\pm 5.3643\text{ kcal/mol}$) achieved $95.73\%$ ($112/117$) empirical untouched test coverage, while sequence identity to train ($\rho = -0.4330$) and \texttt{ESM-2} cosine distance ($\rho = +0.3750$) tracked unseen errors substantially better than shared-backbone disagreement ($\rho \approx 0$). Experiment E3 integrated \texttt{M-CSA} ($26$ proteins), \texttt{UniProtKB} ECO tiers ($70$ curated, $38$ homology), biological-assembly SASA interfaces via \texttt{Biotite 1.8.0}, and non-polymer filtering that excluded $21{,}992$ crystallographic water and buffer additives. Live full-chain scans on T4 Lysozyme (\texttt{P00720}, $3{,}078$ muts), tetrameric Iron SOD (\texttt{P9WGE7}, $3{,}762$ muts), and Carbonic Anhydrase II (\texttt{P00918}, $4{,}940$ muts) demonstrated Pareto rescue of safe candidates (\texttt{C54T}, \texttt{D101A}, \texttt{V222L}) over interface/active-site traps (\texttt{E63C}, \texttt{N67W}). EnzyStab V1 ships as a clean-clone-verified Next.js~15 + Mol*~4.10.0 + FastAPI + SQLite WAL persistent worker workbench passing $36/36$ automated tests and all $8$ PRD end-to-end acceptance scenarios, anchored by an EC~1--EC~4 zero-network Offline Demo Pack.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\clearpage
+\pagenumbering{arabic}
+
+% ==============================================================================
+% CHAPTER 1
+% ==============================================================================
+\chapter{Introduction}
+
+\section{Biocatalytic Context and Industrial Motivation}
+Enzymes catalyze stereoselective biochemical reactions under mild physiological temperatures and pressures, enabling sustainable pharmaceutical synthesis, lignocellulosic bioprocessing, diagnostic biosensing, and plastic depolymerization. Native wild-type enzymes, however, are rarely evolved for the elevated temperatures, non-native co-solvents, or extended reactor half-lives demanded by industrial processes. Rational protein engineering via targeted single-point mutagenesis can substantially increase apparent unfolding free energy ($\Delta G_{\text{folding}}$) and thermal midpoint ($T_m$), reducing wet-lab screening burdens compared with blind directed evolution.
+
+Despite rapid advances in deep structural representation learning~\cite{dieckhaus2024thermompnn,luo2025spurs}, routine translation of computational $\Delta\Delta G$ predictions into biotechnology laboratories remains unreliable. Many automated stability web servers report sub-$1\text{ kcal/mol}$ average error on standard protein benchmarks, leading practitioners to treat predicted stabilizing mutations as immediately deployable. In practice, three domain-specific failures erode real-world utility: unreported training-data leakage across enzyme homologs, structural mis-indexing relative to biological assemblies and ligand cofactors, and the absence of uncertainty or functional-hazard warnings.
+
+\section{Four Failure Modes of Naive Enzyme $\Delta\Delta G$ Pipelines}
+A systematic pre-implementation audit identified four recurrent failure modes motivating EnzyStab V1:
+\begin{enumerate}
+  \item \textbf{Homology and Supervised-Overlap Inflation:} Deep stability predictors frequently evaluate test proteins sharing $>30\%$ sequence identity with training families or directly overlapping high-throughput \texttt{MegaScale}~\cite{tsuboyama2023megascale} or \texttt{FireProt} splits. Without strict sequence clustering and baseline training-corpus auditing, reported test MAE severely underestimates error on truly novel enzymes.
+  \item \textbf{Sign-Convention Contradictions and Numbering Offsets:} Literature databases and computational models disagree on sign polarity (stabilizing defined as $\Delta\Delta G < 0$ vs.\ $> 0$). Simultaneously, PDB author numbering (\texttt{auth\_seq\_id} plus insertion codes \texttt{ins\_code}) often diverges from canonical UniProt residue indices, causing silent residue-index shifts when models ingest monomer structures directly.
+  \item \textbf{Monomer and Crystal-Additive Blindness:} Biologically active enzymes frequently operate as homo- or hetero-oligomers coordinating essential metal ions or organic cofactors. Computing solvent accessibility solely on an asymmetric-unit monomer misses stabilizing subunit interfaces, while naive distance queries against raw \texttt{HETATM} coordinates misclassify crystallization salts or water molecules (\texttt{HOH}, \texttt{SO4}, \texttt{GOL}, \texttt{PEG}) as catalytic cofactors.
+  \item \textbf{The Stability--Activity Trade-Off (\emph{Stability Is Not Activity}):} Hydrophobic packing substitutions inside dynamic catalytic clefts often yield strongly favorable thermodynamic $\Delta\Delta G$ scores while rigidifying transition-state geometry or sterically occluding substrates, abolishing catalytic turnover ($k_{\text{cat}}/K_M$).
+\end{enumerate}
+
+\section{Objectives, Constraints, and V1 Scope Governance}
+EnzyStab V1 was engineered strictly under \texttt{EnzyStab\_PRD\_v1.1.md} on a zero-budget ($\text{INR }0$) local workstation target (Windows~11 / WSL2 Linux, CPU-capable inference, SQLite WAL persistence, zero paid cloud APIs or external job queues). Priorities were governed by explicit P0/P1/P2 gates across eight milestone reviews (Gates A--H):
+\begin{itemize}
+  \item \textbf{P0 Delivered Scope:} Canonical $\Delta\Delta G$ normalization ($<0\text{ kcal/mol} = \text{stabilizing}$), leakage-controlled dataset harmonization and 30\%-identity clustering, pre-registered baseline benchmarking (E1) and conditional custom-model evaluation (E2/E5), cluster-aware exploratory conformal intervals and sequence/embedding OOD gating (E4), M-CSA/UniProt/HETATM/biological-assembly structural auditing (E3), FastAPI + SQLite WAL persistent worker queue, local Mol* 3D visualization, reproducible CSV/JSON/HTML exports, and a zero-network EC~1--EC~4 Offline Demo Pack.
+  \item \textbf{Deferred P1 / Excluded V2 Items:} PDF report generation remains cleanly deferred as optional P1; user authentication, Redis/PostgreSQL clusters, multi-mutant epistasis (\texttt{ThermoMPNN-D}), direct $\Delta T_m$ heads, and wet-lab feedback loops remain explicitly outside V1.
+\end{itemize}
+
+% ==============================================================================
+% CHAPTER 2
+% ==============================================================================
+\chapter{Literature Review and Resource Audit}
+
+\section{Experimental Protein Stability Repositories}
+Large-scale empirical benchmarks rely primarily on curated thermodynamic databases such as \textbf{FireProtDB 2.0}~\cite{stourac2025fireprotdb} and \textbf{ThermoMutDB 2.0}~\cite{xavier2021thermomutdb}. While FireProtDB~2.0 aggregates over $12.9$ million total measurements, the vast majority originate from high-throughput cDNA display proteolysis (\texttt{MegaScale}~\cite{tsuboyama2023megascale}) and \texttt{Domainome} assays focused predominantly on small non-enzymatic mini-proteins and single domains. Mixing proteolysis-derived folding stability proxies indiscriminately with manual differential scanning calorimetry or chemical denaturation $\Delta\Delta G$ measurements compromises biochemical comparability unless strict non-proxy enzymatic filtering is enforced. Furthermore, licensing terms governing FireProtDB~2.0 and ThermoMutDB~2.0 permit local academic processing and feature derivation while prohibiting raw database redistribution in public repositories or offline demonstration packs (\texttt{THIRD\_PARTY\_LICENSES.md}).
+
+\section{Machine Learning Predictors for Mutation $\Delta\Delta G$}
+Computational predictors span tabular biophysical descriptors, protein language models (PLMs) such as \textbf{ESM-2}~\cite{lin2023esm2}, and 3D inverse-folding neural transfer models:
+\begin{itemize}
+  \item \textbf{ThermoMPNN}~\cite{dieckhaus2024thermompnn} adapts pre-trained \texttt{ProteinMPNN} message-passing structural representations with a supervised transfer module trained on \texttt{MegaScale} (commit \texttt{370f76ec2bd}, MIT License).
+  \item \textbf{SPURS}~\cite{luo2025spurs} pairs \texttt{ProteinMPNN} inverse-folding geometry with \texttt{ESM-2} evolutionary sequence embeddings supervised on \texttt{MegaScale} (commit \texttt{70cbb99af5c}, MIT License).
+  \item \textbf{Structure-Aware PLM Fallback Audit:} While structure-tokenized PLMs such as \texttt{SaProt} offer an attractive alternative, Foldseek installation constraints (`GPL-3.0`) led PRD \S8.3 to establish a lightweight fallback ablation pairing frozen \texttt{ESM-2 (8M)} embeddings with \texttt{Biotite} local descriptors (\texttt{Path B}).
+\end{itemize}
+
+\section{Structural Context and Cluster-Level Conformal Calibration}
+Resolving canonical enzyme coordinates requires integrating experimental biological assemblies from the \textbf{wwPDB / RCSB PDB}~\cite{berman2000pdb} (CC0~1.0), predicted monomer fallback structures from \textbf{AlphaFold DB}~\cite{varadi2024alphafolddb} (CC BY~4.0), \textbf{SIFTS} residue-level cross-references~\cite{dana2019sifts}, manually curated catalytic reaction mechanisms from \textbf{M-CSA}~\cite{ribeiro2018mcsa}, and \textbf{UniProtKB} annotations stratified by Evidence and Conclusion Ontology (ECO) codes~\cite{uniprot2025uniprot}. Structural geometry is processed via \textbf{Biotite 1.8.0}~\cite{kunzmann2023biotite} and visualized interactively with \textbf{Mol* 4.10.0}~\cite{sehnal2021molstar}. Because mutational datasets exhibit strong intra-protein correlation, naive row-level split conformal intervals violate exchangeability~\cite{angelopoulos2023conformal}; rigorous error bounds require calibration across independent $30\%$-identity enzyme clusters.
+
+% ==============================================================================
+% CHAPTER 3
+% ==============================================================================
+\chapter{Dataset Construction, Harmonization, and Leakage Controls}
+
+\section{Sign-Convention Standardization and Reference Reproduction (Gate A)}
+Before ingesting any enzyme measurements, canonical sign orientation was codified in \texttt{ml/models/sign\_conventions.py}:
+\begin{equation}
+  \Delta\Delta G_{\text{EnzyStab}} < 0\text{ kcal/mol} \implies \text{Stabilizing}, \qquad
+  \begin{cases}
+    \Delta\Delta G \le -0.5 & \text{Stabilizing}, \\
+    -0.5 < \Delta\Delta G < +0.5 & \text{Neutral}, \\
+    \Delta\Delta G \ge +0.5 & \text{Destabilizing}.
+  \end{cases}
+\end{equation}
+Source-specific adapters preserve raw measurements alongside explicit polarity multipliers ($+1.0$ for FireProtDB, ThermoMPNN, and SPURS; sign-inverted $-1.0$ where ThermoMutDB records $\Delta\Delta G_{\text{unfolding}}$). Phase~0 verified upstream ThermoMPNN reproducibility on the published \texttt{2OCJ} tumor suppressor p53 reference (`max\_abs\_diff = 0.000597 kcal/mol`) alongside automated unit controls in \texttt{tests/test\_phase0\_sign\_conventions.py}.
+
+\section{Multi-Source Enzyme Ingestion and Conflict Hygiene (Gate B)}
+Using WSL2 Ubuntu~26.04.1~LTS and \texttt{MMseqs2 18-8cc5c+ds-1}~\cite{steinegger2017mmseqs2}, raw downloads from \texttt{FireProtDB 2.0} ($5{,}465{,}664$ experiments; $12{,}915{,}271$ measurements) and \texttt{ThermoMutDB 2.0} ($15{,}098$ rows) passed through deterministic filtering:
+\begin{enumerate}
+  \item \textbf{Proxy Removal:} Excluded $8{,}142{,}376$ Domainome $\Delta\Delta G$/STD, $1{,}183{,}342$ Domainome fitness/STD, $604{,}920$ MegaScale $\Delta\Delta G$ proxies, and $1{,}314$ multi-mutants/indels from FireProtDB, retaining $6{,}974$ verified single-point enzyme/protein $\Delta\Delta G$ records.
+  \item \textbf{ThermoMutDB Polarity Audit:} Retained $8{,}686$ verified legacy single-point $\Delta\Delta G$ rows while isolating $112$ \texttt{EFFECT\_SIGN\_CONFLICT} records (where textual stability labels contradicted numeric polarity) and $978$ unverified 2026 rows lacking effect polarity metadata.
+  \item \textbf{Enzyme EC Traceability and WT Reconciliation:} Dropped $7{,}881$ non-enzyme entries without explicit \texttt{EC 1--7} annotations and $2{,}605$ rows lacking UniProt sequences or exhibiting PDB-offset wild-type mismatches, yielding $5{,}174$ harmonized enzyme observations.
+  \item \textbf{Deduplication and Replicate Conflict Exclusion:} Collapsed $1{,}285$ cross-database duplicates and summarized $521$ consistent replicate groups by median while excluding $261$ \texttt{CONFLICTED} mutations (replicate spread $> 1.0\text{ kcal/mol}$ or opposing signs).
+\end{enumerate}
+
+The final clean dataset comprises \textbf{$2{,}092$ unique clean enzyme point mutations} across \textbf{$97$ unique sequences} ($99$ UniProt accessions) and \textbf{$85$ MMseqs2 $30\%$-identity / $80\%$-coverage clusters}, partitioned disjointly into \textbf{$53$ \texttt{train}} ($1{,}697$ mutations), \textbf{$20$ \texttt{calibration}} ($269$ mutations), and \textbf{$12$ untouched \texttt{test}} clusters ($126$ mutations).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_data_funnel_and_ec_skew.png}
+  \caption{EnzyStab V1 Phase~1 dataset ingestion funnel (Panel~A) and Enzyme Commission (\texttt{EC 1--EC 7}) class distribution audit (Panel~B), highlighting the $66.2\%$ Hydrolase (\texttt{EC 3}) skew warning and low stabilizing prevalence ($8.5\%$).}
+  \label{fig:data_funnel}
+\end{figure}
+
+\section{Class Balance, EC Skew, and Gate B Feasibility Findings}
+As shown in Figure~\ref{fig:data_funnel}(B) and documented in \texttt{DATA\_CARD.md}, the clean benchmark exhibits pronounced enzymatic family and polarity skew:
+\begin{itemize}
+  \item \textbf{EC 3 Hydrolase Skew ($66.2\%$):} \texttt{EC 3} contributes $1{,}385$ mutations ($34$ seqs / $29$ clusters), followed by \texttt{EC 2} ($215$), \texttt{EC 4} ($207$), \texttt{EC 1} ($153$), \texttt{EC 5} ($128$), \texttt{EC 6} ($12$), and \texttt{EC 7} ($1$).
+  \item \textbf{Gate B Feasibility Outcomes (PRD \S6.5):} While Gate~1 ($53$ train / $12$ test clusters) and Gate~2 ($20$ calibration clusters) passed cleanly, \textbf{Gate~3 failed} due to class imbalance ($1{,}243$ destabilizing [$59.4\%$], $672$ neutral [$32.1\%$], and only $177$ stabilizing [$8.5\%$]; $14$ stabilizing mutations in \texttt{test}, $13$ in \texttt{common\_test}), requiring all \texttt{Precision@K} metrics to be labeled exploratory. Large custom neural heads from scratch (\texttt{Path C}) were declared \textbf{NO-GO}.
+\end{itemize}
+
+\section{Supervised-Training Exposure Audit}
+Because both \texttt{SPURS} and \texttt{ThermoMPNN} were trained on \texttt{MegaScale} ($740{,}205$ sequences) and \texttt{ThermoMPNN} additionally ships \texttt{fireprot\_splits.pkl}, all $85$ enzyme clusters were audited via \texttt{mmseqs easy-search} (`--min-seq-id 0.3 -c 0.5 --cov-mode 1`). Five clusters overlapped \texttt{MegaScale} ($80$ MegaScale-clean clusters / $1{,}918$ muts) and $28$ clusters overlapped the conservative union, leaving $57$ strict joint-zero-overlap clusters ($471$ muts) including \textbf{100\% of the \texttt{calibration} and \texttt{test} splits}.
+
+% ==============================================================================
+% CHAPTER 4
+% ==============================================================================
+\chapter{Structure Pipeline and System Architecture}
+
+\section{Subprocess Predictor Isolation and Canonical Data Model}
+PyTorch, PyTorch Geometric, and Fair-ESM dependencies across \texttt{ThermoMPNN} (`370f76ec2bd`) and \texttt{SPURS} (`70cbb99af5c`) conflict with Python~3.13 web/bioinformatics tooling (`FastAPI` + `Biotite 1.8.0`). Following \texttt{ARCHITECTURE.md}, EnzyStab V1 isolates each predictor inside a dedicated Python~3.12 virtual environment invoked over versioned subprocess JSON contracts (\texttt{ml/adapters/thermompnn\_adapter.py}, \texttt{spurs\_adapter.py}), eliminating runtime dependency conflicts without heavy per-model containers while keeping model commits and SHA256 checkpoint hashes auditable on every API response.
+
+\section{Structure Resolution, Numbering Mapping, and Assembly Descriptors}
+Structure handling in \texttt{ml/structure/} obeys a strict resolution hierarchy: (1)~validated user `.pdb`/`.cif` upload ($\le 50\text{ MB}$), (2)~experimental RCSB PDB prioritizing biological assembly (`*-assembly1.cif`) with asymmetric-unit fallback (CC0~1.0), (3)~AlphaFold DB (`AF-*-F1`, CC BY~4.0), and (4)~sequence-only mode where structure-dependent 3D predictors are blocked cleanly (`blocked\_no\_structure`). On all $97$ benchmark proteins, $1{,}864$ mutations resolved via experimental PDBs and $228$ via AlphaFold DB; $1{,}982/2{,}092$ ($94.7\%$) passed strict coordinate and wild-type verification (`117/126` across `10/12` test clusters; $9$ test mutations missing coordinates were explicitly blocked rather than extrapolated). Explicit three-system numbering (`input\_sequence`, `canonical\_uniprot`, and `pdb\_author` [`chain\_id`, `auth\_seq\_id`, `ins\_code`]) ensures zero silent index shifts.
+
+\section{SQLite WAL Persistent Worker, Next.js UI, and Measured Latencies}
+Asynchronous saturation scanning runs via \texttt{backend/app/workers/scan\_worker.py} polling SQLite in WAL mode (`PRAGMA journal_mode=WAL; busy\_timeout=15000;`) independently from \texttt{uvicorn}, with startup recovery (`recover\_stale\_running\_jobs()`) for interrupted jobs and explicit `failed\_variants\_detail` tracking. The Next.js~15 / React~18 / TypeScript frontend integrates local \texttt{molstar@4.10.0}, interactive Pareto scatter plotting, `Risk-Aware Pareto` / `Stability-First` / `Evidence-First` views, and reproducible `CSV`/`JSON`/`HTML` exports enforcing \emph{``Stability is not activity''}. Table~\ref{tab:latencies} records verified CPU-only reference workstation performance (\texttt{docs/experiments/latency\_benchmark\_v1.json}).
+
+\begin{table}[H]
+  \centering
+  \caption{Measured EnzyStab V1 Reference-Workstation Latencies (Windows~11, Intel Core i5-1155G7 @ 2.50~GHz, 15.65~GB RAM, CPU-only).}
+  \label{tab:latencies}
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    \textbf{Workflow Operation} & \textbf{Samples ($n$)} & \textbf{Measured Timing} & \textbf{Cache / Mode Note} \\
+    \midrule
+    \texttt{GET /api/v1/health} & 15 & $\text{P50}=5.05\text{ ms}$ ($\text{P95}=17.19\text{ ms}$) & SQLite WAL probe \\
+    Cached protein resolve (\texttt{P00720}, 164 aa) & 5 & $\text{P50}=192.62\text{ ms}$ ($\text{P95}=276.14\text{ ms}$) & Meets $<500\text{ ms}$ target \\
+    Single mutation cold (\texttt{SPURS} + \texttt{ThermoMPNN}) & 1 & $36{,}980.91\text{ ms}$ ($36.98\text{ s}$) & Cold CPU subprocesses \\
+    Single mutation warm SQLite cache & 5 & $\text{P50}=583.73\text{ ms}$ ($\text{P95}=596.90\text{ ms}$) & ${\sim}63\times$ speedup \\
+    Live 19-variant site saturation & 1 & Enqueue $173.07\text{ ms}$; Worker $36.75\text{ s}$ & Async WAL job queue \\
+    Offline Demo Pack (EC~1--4, $3{,}078$--$4{,}940$ muts) & 4 & Load $149.76$--$243.96\text{ ms}$; Slice $143.12$--$247.92\text{ ms}$ & Zero outbound HTTP \\
+    Full-scan exports (\texttt{CSV} / \texttt{JSON} / \texttt{HTML}) & 4 & $\text{P50}=189.23 / 195.60 / 113.56\text{ ms}$ & With provenance footer \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ==============================================================================
+% CHAPTER 5
+% ==============================================================================
+\chapter{Scientific Experiments, Benchmarking, and Uncertainty}
+
+\section{Experiment E1: Leakage-Controlled Baseline Benchmarking (Gate D)}
+All primary test comparisons were pre-registered in \texttt{E1\_PREREGISTRATION.md} around cluster-macro MAE (weighting each 30\%-identity cluster equally) and $B=10{,}000$ paired cluster bootstrap intervals. On the shared eligible untouched \texttt{common\_test} slice ($10$ clusters, $117$ mutations), Table~\ref{tab:e1_results} and Figure~\ref{fig:e1_exposure} establish three critical empirical results:
+\begin{enumerate}
+  \item \textbf{Unseen-Cluster Parity and CPU Trade-off:} \textbf{SPURS} ($2.1394\text{ kcal/mol}$) and \textbf{ThermoMPNN} ($2.1925\text{ kcal/mol}$) exhibit statistical parity ($\Delta\text{MAE} = -0.0530$, $95\%$ CI $[-0.2713, +0.1051]$), while ThermoMPNN executes ${\sim}14\times$ faster ($0.53\text{ s}$ vs.\ $7.52\text{ s}$ median per protein across $88$ benchmark structures) and consumes ${\sim}3\times$ less RAM ($1{,}867.57\text{ MB}$ vs.\ $5{,}684.38\text{ MB}$). Both significantly outperform tabular physicochemical baselines (`Phys GBDT` $2.6195$) and sequence-only `ESM-2 8M` ($2.6150$, $9/95$).
+  \item \textbf{$2\times$--$3\times$ Exposure Optimism Gap:} On \texttt{nontest} clusters overlapping \texttt{MegaScale} ($5$ clusters, $149$ muts), MAE collapses to $0.6218$ (ThermoMPNN) and $0.7176$ (SPURS), and on \texttt{MegaScale}/\texttt{FireProt} overlap ($26$ cl / $1{,}543$ muts) to $1.0074$ / $0.9651$, proving that overlap understates unseen-enzyme error by $2\times$--$3\times$.
+  \item \textbf{Tail-Outlier Sensitivity:} Cluster \texttt{ae372e92c280} (\texttt{P03958}, single extreme stabilizing outlier $\Delta\Delta G = -8.64\text{ kcal/mol}$) raises cluster-macro MAE from $1.3888$ (SPURS) and $1.4451$ (ThermoMPNN) across $9$ clusters / $116$ muts to $2.1394$ / $2.1925$, whereas cluster medians remain $0.8867$ / $1.0939$.
+\end{enumerate}
+
+\begin{table}[H]
+  \centering
+  \caption{Experiment E1 & E2/E5 Summary on Untouched Zero-Known-Overlap \texttt{common\_test} ($10$ Clusters / $117$ Mutations).}
+  \label{tab:e1_results}
+  \small
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    \textbf{Predictor / Model} & \textbf{Cov ($n$)} & \textbf{Macro MAE [95\% CI]} & \textbf{Med MAE} & \textbf{Row MAE} & \textbf{Spearman $\rho$} & \textbf{PR-AUC} \\
+    \midrule
+    \textbf{SPURS} (Primary 3D+Seq) & 117 & \textbf{2.1394} [0.8788, 3.8500] & \textbf{0.8867} & \textbf{1.3662} & 0.4118 & \textbf{0.6642} \\
+    \textbf{ThermoMPNN} (Primary 3D) & 117 & 2.1925 [0.9569, 3.9154] & 1.0939 & 1.3915 & \textbf{0.4602} & 0.5739 \\
+    Physicochemical GBDT & 117 & 2.6195 [1.3877, 4.3382] & 1.7196 & 1.9201 & 0.0038 & 0.1096 \\
+    Physicochemical Ridge & 117 & 2.6215 [1.2813, 4.4975] & 1.4955 & 1.6684 & 0.1503 & 0.1096 \\
+    ESM-2 (8M) Seq-Only & 95 (9 cl) & 2.6150 [1.1224, 4.7409] & 1.2893 & 1.9911 & 0.0887 & 0.1082 \\
+    Path B (ESM-2 8M + Biotite) & 95 (9 cl) & 2.4355 [0.9673, 4.6210] & 1.3675 & 1.6575 & 0.0244 & 0.0923 \\
+    \midrule
+    Path A Primary (\texttt{ElasticNet}, \textbf{NO-GO}) & 117 & 2.1756 [0.9225, 3.9686] & 1.0188 & 1.3357 & 0.4349 & 0.6400 \\
+    E5 Base-Only Stacker (\texttt{Huber}) & 117 & 2.1778 [0.9196, 3.9375] & 1.0442 & 1.3244 & 0.4272 & 0.6578 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_exposure_inflation_and_e1_parity.png}
+  \caption{Experiment E1 supervised-exposure MAE contrast alongside untouched \texttt{common\_test} parity, \texttt{P03958} sensitivity, and non-3D/sequence-only baselines.}
+  \label{fig:e1_exposure}
+\end{figure}
+
+\section{Experiments E2 \& E5: Custom Stacker Rejection (Gate E NO-GO)}
+Strictly inside the $53$-cluster \texttt{train} split (`megascale\_unexposed`: $43$ clusters / $1{,}461$ common-eligible muts), 5-fold \texttt{GroupKFold(cluster\_id)} cross-validation selected an L1/L2 ElasticNet meta-regressor (\texttt{enet\_a0.2\_l10.8\_uniform}, CV MAE $1.3689$), retaining only \texttt{pred\_spurs}, \texttt{pred\_mean}, \texttt{rsasa\_chain}, and \texttt{pred\_thermompnn} plus intercept $+1.29754$. Evaluated once on untouched \texttt{common\_test} (Figure~\ref{fig:gate_e}), \texttt{Path A} achieved MAE $2.1756$, worsening over standalone \texttt{SPURS} by $\Delta = +0.0362\text{ kcal/mol}$ ($95\%$ CI $[-0.1547, +0.2587]$) and yielding zero net benefit over removing Biotite/physicochemical descriptors ($\Delta = -0.0022$). In Experiment E5, combining frozen \texttt{ESM-2 8M} with \texttt{Biotite} context (\texttt{Path B}) outperformed physicochemical Ridge significantly ($\Delta = -0.3421$, CI $[-0.7126, -0.0439]$) yet lagged 3D inverse-folding predictors by $0.24$--$0.30\text{ kcal/mol}$. EnzyStab V1 therefore enacted \textbf{Gate E NO-GO} per PRD \S8.4/\S8.7, serving normalized \texttt{SPURS} and \texttt{ThermoMPNN} side-by-side without forced consensus averaging.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig3_gate_e_stacker_and_e5_ablations.png}
+  \caption{Paired cluster bootstrap $\Delta\text{MAE}$ forest plot ($B=10{,}000$) establishing the honest Gate E \textbf{NO-GO} rejection of \texttt{Path A} stacking alongside E5 feature ablations.}
+  \label{fig:gate_e}
+\end{figure}
+
+\section{Experiment E4: Cluster-Aware Conformal Calibration and OOD Analysis}
+Calibration on the previously untouched $20$-cluster \texttt{calibration} partition yielded $M = 19$ common-eligible clusters ($255$ mutations). Because $M = 19 < 20$, all V1 conformal bands are mandatorily tagged \textbf{\texttt{exploratory / coarse (M = 19 < 20)}} (PRD \S8.8) without universal conditional claims:
+\begin{itemize}
+  \item \textbf{\texttt{cluster\_single\_rep\_90}} ($90\%$ marginal per-mutation target on a new exchangeable cluster): half-widths $\pm 5.3131$ (SPURS) and $\pm 5.3643\text{ kcal/mol}$ (ThermoMPNN) achieved \textbf{$95.73\%$ ($112/117$) empirical mutation coverage} on untouched \texttt{common\_test} ($83.24\%$ cluster-macro; $7/10$ clusters fully covered; `EC 3` outlier cluster $50\%$).
+  \item \textbf{\texttt{cluster\_max\_90}} ($90\%$ simultaneous cluster coverage): half-widths $\pm 15.8758 / \pm 16.7439\text{ kcal/mol}$ achieved $100\%$ ($10/10$) test cluster coverage, reflecting finite-sample sensitivity to calibration tail errors ($15.88$--$22.75\text{ kcal/mol}$).
+  \item \textbf{OOD Signals vs.\ Shared-Backbone Disagreement (Figure~\ref{fig:e3_e4}(A)):} On untouched \texttt{test}, inter-model disagreement $|\text{SPURS} - \text{ThermoMPNN}|$ correlated negligibly with actual error ($\rho = -0.0241$ / $+0.0332$) because shared \texttt{ProteinMPNN} priors fail coherently on novel architectures. In contrast, \texttt{nearest\_train\_seq\_id} ($\rho = -0.4330$, $r = -0.4074$) and \texttt{esm2\_cosine\_dist} ($\rho = +0.3750$, $r = +0.4392$) tracked generalization risk meaningfully. On full \texttt{test} ($126$ muts), $15$ mutations abstained as \texttt{insufficient\_evidence} ($9$ missing coords + $6$ high disagreement $\ge 0.80\text{ kcal/mol}$).
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig4_e4_ood_and_e3_catalytic_triage.png}
+  \caption{Experiments E4 and E3: Sequence/ESM-2 OOD error tracking vs.\ shared-backbone disagreement (Panel~A) and unfiltered stability Top-$K$ functional/interface hazard rates across $11{,}780$ live saturation variants (Panel~B).}
+  \label{fig:e3_e4}
+\end{figure}
+
+\section{Experiment E3: Catalytic, Ligand, and Biological-Assembly Triage}
+Functional context enrichment annotated $89/97$ ($91.8\%$) benchmark enzymes ($26$ \texttt{M-CSA}, $70$ curated \texttt{UniProtKB}, $38$ lower-confidence homology ECO features separated cleanly), preserved $21$ enzymes carrying genuine biological metals/cofactors, excluded \textbf{$21{,}992$ crystallographic water and buffer entities}, and flagged $34$ mutations for oligomer interface burial ($\Delta\text{rSASA}_{\text{interface}} > 0.1$). Across three live full-chain scans ($11{,}780$ mutants; Figure~\ref{fig:e3_e4}(B)), naive stability-ranked Top-$K$ lists frequently overlapped functional hotspots (`P00918` ThermoMPNN Top-5: $100\%$ within $<5\text{ \AA}$; `P9WGE7` Top-20: $75\%$--$100\%$ within $8\text{ \AA}$ or interface).
+
+% ==============================================================================
+% CHAPTER 6
+% ==============================================================================
+\chapter{Enzyme Case Studies and Verification}
+
+\section{Summary of EC 1--EC 4 Biological Walkthroughs}
+Table~\ref{tab:case_studies} synthesizes the three Phase~5 saturation scans plus the \texttt{Q7KIF2} Offline Demo enzyme, illustrating how Pareto sorting and biological-assembly descriptors rescue actionable variants while explicitly exposing hazards:
+\begin{itemize}
+  \item \textbf{T4 Lysozyme (\texttt{P00720}, \texttt{2LZM}, EC~3):} Strictly verified $3{,}078$ variants (skipping $2$ engineered crystal-vs-UniProt mismatches safely); canonical cystine-free stabilizer \texttt{C54T} leads all views ($\text{SPURS} = -0.6942$, $\text{ThermoMPNN} = -0.8110\text{ kcal/mol}$, $17.42\text{ \AA}$ M-CSA clearance).
+  \item \textbf{Iron Superoxide Dismutase (\texttt{P9WGE7}, \texttt{1IDS}, EC~1):} 4-chain tetramer with $4$ \texttt{FE} ions ($656$ \texttt{HOH} ignored). \texttt{E63C} ($-1.0004 / -1.0025$) clears sequence distance bands ($>8\text{ \AA}$) yet is caught by assembly burial ($\Delta\text{rSASA}_{\text{interface}} = 0.3527$); Pareto surfaces \texttt{D101A} ($-0.7970 / -0.8300$, $\Delta\text{rSASA} = 0.0$, $20.0\text{ \AA}$ clearance).
+  \item \textbf{Human Carbonic Anhydrase II (\texttt{P00918}, \texttt{AF-P00918-F1}, EC~4):} Untouched \texttt{test} OOD cluster ($0.0$ train seq ID -> \texttt{caution}). Pure stability puts \texttt{N67W} at \#1 despite \texttt{Direct overlap} ($0.0\text{ \AA}$ UniProt / $3.03\text{ \AA}$ M-CSA); Pareto rescues \texttt{V222L} ($-1.2662 / -1.2800$, $7.29\text{ \AA}$) and \texttt{K39I} ($18.02\text{ \AA}$).
+  \item \textbf{Glutathione S-Transferase (\texttt{Q7KIF2}, \texttt{1JLV}, EC~2):} 2-chain dimer + \texttt{GSH} cofactors ($3{,}933$ muts, $456$ interface flags); Pareto Rank~\#1 led by \texttt{T165M} ($-1.4356 / -1.0942$, $>8\text{ \AA}$, $\Delta\text{rSASA}=0.0$, $8.95\text{ \AA}$ cofactor clearance).
+\end{itemize}
+
+\begin{table}[H]
+  \centering
+  \caption{Representative Triage Candidates Across EC~1--EC~4 Full-Chain Saturation Scans.}
+  \label{tab:case_studies}
+  \small
+  \begin{tabular}{@{}llllrrrl@{}}
+    \toprule
+    \textbf{Enzyme} & \textbf{Structure} & \textbf{Mut} & \textbf{Role / Outcome} & \textbf{SPURS} & \textbf{ThermoMPNN} & \textbf{Clearance / $\Delta\text{rSASA}$} & \textbf{Status} \\
+    \midrule
+    \texttt{P00720} (EC~3) & \texttt{2LZM} & \texttt{C54T} & Pareto \#1 Control & -0.6942 & -0.8110 & $17.42\text{ \AA}$ M-CSA & \texttt{sufficient} \\
+    \texttt{P9WGE7} (EC~1) & \texttt{1IDS} & \texttt{E63C} & Interface Trap Caught & -1.0004 & -1.0025 & $\Delta\text{rSASA}=0.3527$ & Interface flag \\
+    \texttt{P9WGE7} (EC~1) & \texttt{1IDS} & \texttt{D101A} & Pareto Safe Choice & -0.7970 & -0.8300 & $20.0\text{ \AA}$ / $0.0$ & \texttt{sufficient} \\
+    \texttt{P00918} (EC~4) & \texttt{AF-P00918} & \texttt{N67W} & Stability \#1 Trap & -1.3323 & -1.3918 & $0.0\text{ \AA}$ Direct Hit & Hazard + OOD \\
+    \texttt{P00918} (EC~4) & \texttt{AF-P00918} & \texttt{V222L} & Pareto Trade-Off & -1.2662 & -1.2800 & $7.29\text{ \AA}$ M-CSA & \texttt{caution} (OOD) \\
+    \texttt{Q7KIF2} (EC~2) & \texttt{1JLV} & \texttt{T165M} & Pareto \#1 (Dimer) & -1.4356 & -1.0942 & $8.95\text{ \AA}$ / $0.0$ & \texttt{sufficient} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Software Quality, Clean-Clone Audit, and PRD Acceptance (Gates G--H)}
+Release tag \texttt{v1.0.0-enzystab-v1} (\texttt{c0b6d79}) passed all verification suites documented in \texttt{docs/PHASE7\_GATE\_H\_REPORT.md}:
+\begin{itemize}
+  \item \textbf{Workspace Full Verification:} $36/36$ Python tests passed in $288.00\text{ s}$ (covering sign controls, ThermoMPNN \texttt{2OCJ} reproduction, SPURS sign orientation, cluster-leakage guards, conformal bounds, SQLite WAL crash recovery, and zero-network demo blocking), alongside TypeScript \texttt{tsc --noEmit}, production \texttt{next build} ($3.9\text{ s}$), and $3/3$ PRD \S9.3 disclaimer enforcement tests.
+  \item \textbf{Clean-Clone Verification (\texttt{\%TEMP\%\textbackslash enzystab\_clean\_clone}):} Confirmed $135$ tracked files with $0$ credential hits, $0$ restricted database rows, $29$ passed / $7$ clean artifact-guarded skips on bare checkout, clean \texttt{npm ci} + Mol* install, and all $8$ PRD \S17.4 end-to-end acceptance scenarios passing live.
+\end{itemize}
+
+% ==============================================================================
+% CHAPTER 7
+% ==============================================================================
+\chapter{Conclusion, Limitations, and Future Scope}
+
+\section{Summary of Contributions}
+EnzyStab V1 demonstrates that rigorous data curation, pre-registered experimental governance, and honest reporting of negative results (\textbf{Gate E NO-GO}) strengthen rather than weaken computational enzyme engineering systems. Rather than masking shared inverse-folding blind spots behind an overfit stacker, EnzyStab exposes normalized \texttt{SPURS} and \texttt{ThermoMPNN} side-by-side alongside explicit inter-model disagreement, exploratory cluster-aware uncertainty bounds, sequence/ESM-2 OOD alerts, and Biotite/M-CSA/UniProt structural hazard context in a zero-cost standalone workbench.
+
+\section{Explicit Scientific Limitations}
+\begin{enumerate}
+  \item \textbf{Exploratory Calibration Sample ($M = 19 < 20$):} Finite-sample conformal bounds provide marginal per-mutation coverage rather than EC-family-conditional guarantees.
+  \item \textbf{Domain & Polarity Bias:} $66.2\%$ of clean mutations represent \texttt{EC 3} hydrolases, and only $13$ stabilizing mutations appear in \texttt{common\_test}.
+  \item \textbf{Thermodynamic Scope Only (\emph{Stability Is Not Activity}):} Predicted $\Delta\Delta G$ values do not capture kinetic catalysis, substrate specificity, expression yield, pH sensitivity, or multi-mutant epistasis.
+  \item \textbf{Workstation Packaging Note:} \texttt{docker-compose.yml} is syntactically validated, while runtime verification on the reference host executed natively due to the absence of Docker Desktop.
+\end{enumerate}
+
+\section{Future V2 Directions}
+Future extensions clearly scoped outside V1 include expanding independent calibration enzyme clusters ($M \ge 30$ with Mondrian EC stratification), integrating multi-mutation epistasis (\texttt{ThermoMPNN-D}), condition-aware $\Delta T_m$ and pH predictors, wet-lab assay result ingestion loops, and optional PDF reporting (deferred P1).
+
+% ==============================================================================
+% APPENDICES & REFERENCES
+% ==============================================================================
+\appendix
+\chapter{PRD Section 22 Definition of Done & Reproducibility Provenance}
+All $30$ V1 release checklist criteria across data ingestion, leakage auditing, baseline pinning, UI integration, clean-clone execution, licensing compliance, and $\text{INR }0$ infrastructure are verified as completed in \texttt{docs/PHASE7\_GATE\_H\_REPORT.md} (\S5). All figures in this thesis are regenerated deterministically from frozen JSON experiment logs via \texttt{python scripts/generate\_thesis\_figures.py}, and live defense demonstrations execute offline in one command via \texttt{.\textbackslash scripts\textbackslash start\_local.ps1} (\texttt{docs/VIVA\_DEMO\_RUNBOOK.md}).
+
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document}
