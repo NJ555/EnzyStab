@@ -36,6 +36,38 @@ def git_commit_sha(repo_dir: Path) -> str:
         return "unknown"
 
 
+def _build_alt_parse_pdb_auth_index_map(pdb_path: Path, chain_id: str) -> dict[tuple[int, str], int]:
+    """Replicate ThermoMPNN alt_parse_PDB_biounits indexing to map (auth_seq_id, ins_code) -> 0-idx."""
+    seq_dict: dict[int, set[str]] = {}
+    min_resn, max_resn = 10**6, -(10**6)
+    with pdb_path.open("rb") as f:
+        for raw in f:
+            line = raw.decode("utf-8", "ignore").rstrip()
+            if line[:6] == "HETATM" and line[17:20] == "MSE":
+                line = line.replace("HETATM", "ATOM  ", 1)
+            if line[:4] == "ATOM":
+                ch = line[21:22]
+                if ch == chain_id or chain_id is None:
+                    resn_raw = line[22:27].strip()
+                    if resn_raw[-1].isalpha():
+                        resa, resn = resn_raw[-1], int(resn_raw[:-1]) - 1
+                    else:
+                        resa, resn = "", int(resn_raw) - 1
+                    min_resn = min(min_resn, resn)
+                    max_resn = max(max_resn, resn)
+                    seq_dict.setdefault(resn, set()).add(resa)
+    mapping: dict[tuple[int, str], int] = {}
+    idx = 0
+    for resn in range(min_resn, max_resn + 1):
+        if resn in seq_dict:
+            for k in sorted(seq_dict[resn]):
+                mapping[(resn + 1, k)] = idx
+                idx += 1
+        else:
+            idx += 1
+    return mapping
+
+
 def run_inference(manifest_path: Path, output_path: Path) -> None:
     t_start = time.perf_counter()
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -124,8 +156,17 @@ def run_inference(manifest_path: Path, output_path: Path) -> None:
                 )
             )
     elif mode == "list":
+        auth_map = _build_alt_parse_pdb_auth_index_map(pdb_path, chain_id)
         for item in requested_mutations:
-            pos = int(item["position_0idx"])
+            if item.get("auth_seq_id") is not None:
+                key = (int(item["auth_seq_id"]), str(item.get("ins_code") or "").strip())
+                if key not in auth_map:
+                    raise ValueError(
+                        f"PDB residue {chain_id}:{key[0]}{key[1]} not found in ThermoMPNN PDB index map."
+                    )
+                pos = auth_map[key]
+            else:
+                pos = int(item["position_0idx"])
             wt_aa = str(item["wildtype"])
             mut_aa = str(item["mutation"])
             if pos < 0 or pos >= len(chain_seq):
