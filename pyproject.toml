@@ -1,0 +1,11 @@
+[project]
+name = "enzystab"
+version = "0.1.0"
+description = "Enzyme-Aware Mutation Prioritization & Stability Intelligence Platform"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests", "backend/tests"]
+asyncio_default_fixture_loop_scope = "function"

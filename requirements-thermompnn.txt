@@ -1,0 +1,12 @@
+# Isolated ThermoMPNN CPU inference environment (artifacts/envs/thermompnn)
+# Install torch CPU separately first:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+pytorch-lightning>=2.2,<2.7
+torchmetrics>=1.4,<1.10
+biopython>=1.83,<1.89
+omegaconf==2.3.1
+pandas>=2.2,<2.4
+numpy>=1.26,<2.3
+tqdm>=4.66
+joblib>=1.4
+wandb>=0.16
